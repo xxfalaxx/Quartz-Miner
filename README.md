@@ -34,18 +34,22 @@ The table below covers Pearl V3.
 | **RTX 3050 A Laptop GPU reporting 8.9** | Native Ada B24 | Local Rust preflight required; physical and pool tests pending |
 | **Turing RTX 20 (7.5), GTX, AMD and Intel** | Unsupported in this release | The packaged engine requires an Ampere-class CUDA device or later |
 
-Quartz selects the CUDA image by each GPU’s PCI address. In a mixed rig, Ada GPUs keep the optimized B24 kernel while eligible Ampere, Hopper and Blackwell GPUs use the compatibility image. The panel verifies work from each compatibility GPU against Rust before starting pool mining. All selected GPUs share one Stratum connection.
+Quartz selects the CUDA image by each GPUâ€™s PCI address. In a mixed rig, Ada GPUs keep the optimized B24 kernel while eligible Ampere, Hopper and Blackwell GPUs use the compatibility image. The panel verifies work from each compatibility GPU against Rust before starting pool mining. All selected GPUs share one Stratum connection.
 
 **Mixed-rig test coverage.** A local Stratum test loaded both images on two physical Ada cards. The RTX 4080 SUPER ran B24 and the RTX 4070 Ti was deliberately assigned the compatibility image. An independent Rust verifier accepted 12 distinct proofs across the two cards. Physical rigs combining different GPU generations are still awaiting testing. [NVIDIA GPU compute capabilities](https://developer.nvidia.com/cuda/gpus)
 
 Autotuning is available on the two qualified models. Clock, fan, voltage and power controls depend on the individual card and driver.
 
-## Latest FIX — startup and GPU controls
+## Latest FIX â€” live dashboard and GPU recovery
 
-- Fixes a B24 startup integrity mismatch and reports launch errors in the log.
-- Confirms supported memory-clock and power-limit changes under load and restores session tuning on exit. Run the panel as administrator for GPU controls.
-- The calibrated 890 mV profile recognizes the tested RTX 4070 Ti at its recorded PCI locations, at 2,580 or 2,610 MHz core. Loaded voltage may differ from the request. General voltage points through MSI Afterburner require a writable V/F curve and remain unvalidated; confirm actual voltage under load.
-- Confirmed settings use colors against NVIDIA-reported boost clocks or factory power. A clean package passed CPU panel checks, and a short B24 HeroMiners test on the RTX 4070 Ti received one accepted share with no stale or rejected shares. This is not a long-duration stability test.
+- The card for the coin currently mining shows a steady Mining badge. Stopping or disconnecting clears the affected live readings.
+- Public balances for PRL, NOID and QTC use compact labels for confirmed and pending amounts. Hover for full labels. The panel preserves the amounts when you switch languages.
+- The panel lets the driver settle after Stop before confirming GPU restoration. Per-GPU hashrate, board power and efficiency are refreshed from the running session.
+- Windows users should run Quartz-Miner.Panel.exe as administrator. For external voltage control, apply and save the GPU's V/F curve in MSI Afterburner first and confirm the measured voltage under load.
+
+### Validation and limits
+
+The fresh ZIP passed CPU panel checks in English, Spanish, Portuguese, Russian and Chinese. A short RTX 4070 Ti test with the same packaged engines received one accepted share per coin (Pearl V3 and Quantus on HeroMiners, NOID on RPlant) and restored GPU settings after each stop. RTX 50 physical testing, independent simultaneous mining of different coins, arbitrary live voltage changes and long-duration qualification are pending. Pearl V4/FP8 Ada remains experimental and disabled for public mining.
 
 ## Download Quartz Miner for Windows
 
@@ -61,15 +65,15 @@ Windows x64 and a supported NVIDIA display driver are required. Driver 621.24 wa
 
 1. Download the Windows installer from [Pearl Research Labs' official desktop wallet release](https://github.com/pearl-research-labs/pearl/releases/tag/pearl-wallet-v3.0.0).
 2. Open the wallet, create a new wallet, and follow the official guide to [back up your recovery phrase](https://help.pearlresearch.ai/hc/en-us/articles/49188981821457-Backing-up-your-wallet). Keep the phrase offline.
-3. Copy a Pearl mainnet receiving address (typically `prl1p…`) and paste only that public address into **Mining destination**. If your pool uses a mining account instead, use the account format it specifies.
+3. Copy a Pearl mainnet receiving address (typically `prl1pâ€¦`) and paste only that public address into **Mining destination**. If your pool uses a mining account instead, use the account format it specifies.
 
 Use the [official Pearl block explorer](https://explorer.pearlresearch.ai/) to check a public address or block. Quartz-Miner never needs your recovery phrase or private keys.
 
 ## Pearl spot markets
 
-- [SafeTrade · PEARL/USDT](https://safetrade.com/exchange/PEARL-USDT)
-- [BigONE · PEARL/USDT](https://big.one/en/trade/PEARL-USDT)
-- [Gate · PEARL/USDT](https://www.gate.com/trade/PEARL_USDT)
+- [SafeTrade Â· PEARL/USDT](https://safetrade.com/exchange/PEARL-USDT)
+- [BigONE Â· PEARL/USDT](https://big.one/en/trade/PEARL-USDT)
+- [Gate Â· PEARL/USDT](https://www.gate.com/trade/PEARL_USDT)
 
 Look for Pearl Research Labs' **PEARL** asset. Some exchanges previously used **PRL**, which can also refer to a different asset. Check native Pearl deposit and withdrawal availability for your account before transferring.
 
@@ -83,6 +87,12 @@ The Dashboard shows live market and network data from a clean installation with 
 
 ![Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency](titanium-dashboard.png)
 
+The two detail images use simulated data to show the current Mining indicator and the compact public balance sidebar.
+
+![Quantus with the active Mining indicator](titanium-active-coin.png)
+
+![Compact public balances with confirmed and pending readings for the three coins](titanium-public-balances.png)
+
 ![GPU and overclock controls for cards and model groups](titanium-overclock.png)
 
 ![NOID mining destination on RPlant over TLS](titanium-rplant.png)
@@ -91,7 +101,7 @@ The Dashboard shows live market and network data from a clean installation with 
 
 ## Report a problem
 
-Use [Issues → New issue](https://github.com/xxfalaxx/Quartz-Miner/issues/new/choose) and select **Bug report**. Include the release version, GPU model, NVIDIA driver and the steps to reproduce. Remove mining accounts, wallet addresses, credentials and private paths from attachments.
+Use [Issues â†’ New issue](https://github.com/xxfalaxx/Quartz-Miner/issues/new/choose) and select **Bug report**. Include the release version, GPU model, NVIDIA driver and the steps to reproduce. Remove mining accounts, wallet addresses, credentials and private paths from attachments.
 
 
 ## MSI Afterburner voltage curve and overclocking

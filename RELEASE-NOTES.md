@@ -1,15 +1,18 @@
-# Quartz-Miner 1.0.12 FIX
+# Quartz-Miner v1.0.12 FIX
 
-## Latest FIX — startup and GPU controls
+## Latest FIX â€” live dashboard and GPU recovery
 
-- Fixes the B24 startup integrity mismatch and reports launch errors in the log.
-- Confirms supported memory-clock and power-limit changes under load and restores session tuning on exit. Run the panel as administrator for GPU controls.
-- The calibrated 890 mV profile recognizes the tested RTX 4070 Ti at its recorded PCI locations, at 2,580 or 2,610 MHz core. Loaded voltage may differ from the request.
-- Confirmed settings use colors against NVIDIA-reported boost clocks or factory power.
-- A clean package passed CPU panel checks. A short B24 HeroMiners test on the RTX 4070 Ti received one accepted share and no stale or rejected shares; this is not a long-duration stability test.
+- The card for the coin currently mining shows a steady Mining badge. Stopping or disconnecting clears the affected live readings.
+- Public balances for PRL, NOID and QTC use compact labels for confirmed and pending amounts. Hover for full labels. The panel preserves the amounts when you switch languages.
+- The panel lets the driver settle after Stop before confirming GPU restoration. Per-GPU hashrate, board power and efficiency are refreshed from the running session.
+- Windows users should run Quartz-Miner.Panel.exe as administrator. For external voltage control, apply and save the GPU's V/F curve in MSI Afterburner first and confirm the measured voltage under load.
 
-**Known limitation:** Other voltage points through MSI Afterburner require a writable V/F curve and remain unvalidated. Confirm the actual voltage under load.
+### Validation and limits
 
-Extract the Windows x64 ZIP into its own folder and open **Quartz-Miner.Panel.exe** as administrator. A new installation has no saved identities, destinations or tuning profiles. Keep **user-settings** when updating in place. Verify the ZIP against **SHA256SUMS.txt**.
+The fresh ZIP passed CPU panel checks in English, Spanish, Portuguese, Russian and Chinese. A short RTX 4070 Ti test with the same packaged engines received one accepted share per coin (Pearl V3 and Quantus on HeroMiners, NOID on RPlant) and restored GPU settings after each stop. RTX 50 physical testing, independent simultaneous mining of different coins, arbitrary live voltage changes and long-duration qualification are pending. Pearl V4/FP8 Ada remains experimental and disabled for public mining.
 
-**Windows ZIP SHA-256:** `1906109da3dfcbb390f1b2d974f69619e35697f1a63aecc2f8b5d029cdebd97b`
+Extract the Windows x64 ZIP into its own folder. New installations start with blank mining identities and no saved destinations or GPU profiles. Keep `user-settings` when updating in place. The developer fee is 1% of connected primary mining time.
+
+**Windows ZIP SHA-256:** `1f935276e5a28a467ee05889820d321d0e2e813ed8e3e03e10f9089f2668a430`
+
+[Download ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip) Â· [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt) Â· [Project website](https://xxfalaxx.github.io/Quartz-Miner/)
