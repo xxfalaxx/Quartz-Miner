@@ -40,16 +40,13 @@ Quartz selects the CUDA image by each GPU’s PCI address. In a mixed rig, Ada G
 
 Autotuning is available on the two qualified models. Clock, fan, voltage and power controls depend on the individual card and driver.
 
-## Latest FIX — live dashboard and GPU recovery
+## Latest FIX — native NVIDIA overclock on the RTX 4070 Ti
 
-- The card for the coin currently mining shows a steady Mining badge. Stopping or disconnecting clears the affected live readings.
-- Public balances for PRL, NOID and QTC use compact labels for confirmed and pending amounts. Hover for full labels. The panel preserves the amounts when you switch languages.
-- The panel lets the driver settle after Stop before confirming GPU restoration. Per-GPU hashrate, board power and efficiency are refreshed from the running session.
-- Windows users should run Quartz-Miner.Panel.exe as administrator. For external voltage control, apply and save the GPU's V/F curve in MSI Afterburner first and confirm the measured voltage under load.
-
-### Validation and limits
-
-The fresh ZIP passed CPU panel checks in English, Spanish, Portuguese, Russian and Chinese. A short RTX 4070 Ti test with the same packaged engines received one accepted share per coin (Pearl V3 and Quantus on HeroMiners, NOID on RPlant) and restored GPU settings after each stop. RTX 50 physical testing, independent simultaneous mining of different coins, arbitrary live voltage changes and long-duration qualification are pending. Pearl V4/FP8 Ada remains experimental and disabled for public mining.
+- On the validated NVIDIA Studio 621.40 driver, keep MSI Afterburner closed and enter **900 mV**, **405 MHz** memory and **2500, 2550, 2580 or 2600 MHz** core. Use the normal stopped or live apply button.
+- Quartz uses NVIDIA's core lock and frequency-offset controls. Loaded voltage is checked against **890–910 mV**. The test card reported **895 mV** at all four profiles, with actual core bins of **2505, 2550, 2580 and 2595 MHz**.
+- The extracted panel was checked on the RTX 4070 Ti in Pearl V3, NOID and Quantus for cold apply, live change, a second cold start, and GPU restoration. The local Pearl B24 qualification also checked 18 exact Rust digests with MSI Afterburner closed.
+- For the MSI curve editor, Quartz replaces the previous temporary point when the core or voltage changes. After a successful curve update it closes the editor and minimizes Afterburner.
+- Clean installations use empty accounts, destinations and saved profiles. Run the panel as administrator for GPU controls.
 
 ## Download Quartz Miner for Windows
 
@@ -110,4 +107,4 @@ Use [Issues → New issue](https://github.com/xxfalaxx/Quartz-Miner/issues/new/c
 2. In Quartz-Miner, select the same GPU and apply the desired overclock values. Use the stopped or live apply button as appropriate.
 3. While mining, verify actual core and memory clocks, voltage, power and temperature. Entering a target does not guarantee the voltage under load.
 
-**Without an applied V/F curve, voltage can rise:** one operator observed 990 mV. Results depend on the GPU, driver and settings. Applying a curve in MSI does not guarantee Quartz can write to it; arbitrary voltage points via Afterburner remain unqualified and Quartz reports when V/F writing is unavailable. The separately calibrated 890 mV route is limited to the tested GPU and clocks described above.
+For manual point editing, use the optional MSI Afterburner editor. Confirm measured voltage under load. The native RTX 4070 Ti profiles above use NVIDIA controls with MSI Afterburner closed.
