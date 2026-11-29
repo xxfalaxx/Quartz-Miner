@@ -1,6 +1,6 @@
 # Quartz-Miner v1.0.12 FIX
 
-## Latest FIX â€” live dashboard and GPU recovery
+## Latest FIX — live dashboard and GPU recovery
 
 - The card for the coin currently mining shows a steady Mining badge. Stopping or disconnecting clears the affected live readings.
 - Public balances for PRL, NOID and QTC use compact labels for confirmed and pending amounts. Hover for full labels. The panel preserves the amounts when you switch languages.
@@ -15,4 +15,4 @@ Extract the Windows x64 ZIP into its own folder. New installations start with bl
 
 **Windows ZIP SHA-256:** `1f935276e5a28a467ee05889820d321d0e2e813ed8e3e03e10f9089f2668a430`
 
-[Download ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip) Â· [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt) Â· [Project website](https://xxfalaxx.github.io/Quartz-Miner/)
+[Download ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip) · [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt) · [Project website](https://xxfalaxx.github.io/Quartz-Miner/)
