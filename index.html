@@ -60,7 +60,7 @@
     @media(max-width:850px) { .hero,.requirements { grid-template-columns:1fr; } .intro { max-width:55ch; } }
     @media(max-width:635px) { .wrap { width:calc(100% - 2rem); } .cards { grid-template-columns:1fr; } nav { padding-block:.75rem; } }
   </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quartz-Miner", "softwareVersion": "1.0.12 FIX", "operatingSystem": "Windows x64", "applicationCategory": "UtilitiesApplication", "url": "https://xxfalaxx.github.io/Quartz-Miner/", "screenshot": ["https://xxfalaxx.github.io/Quartz-Miner/titanium-dashboard.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-overclock.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-rplant.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-herominers.png"], "featureList": ["Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency", "GPU and overclock controls for cards and model groups", "NOID mining destination on RPlant over TLS", "Quantus mining destination on HeroMiners over TLS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quartz-Miner", "softwareVersion": "1.0", "operatingSystem": "Windows x64", "applicationCategory": "UtilitiesApplication", "url": "https://xxfalaxx.github.io/Quartz-Miner/", "screenshot": ["https://xxfalaxx.github.io/Quartz-Miner/titanium-dashboard.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-overclock.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-rplant.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-herominers.png"], "featureList": ["Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency", "GPU and overclock controls for cards and model groups", "NOID mining destination on RPlant over TLS", "Quantus mining destination on HeroMiners over TLS"]}</script>
 </head>
 <body>
   <header>
@@ -68,7 +68,7 @@
       <a class="brand" href="./"><img src="images/logo.png" width="34" height="34" alt="">Quartz-Miner</a>
       <div class="links">
         <a href="#features">Features</a>
-        <a href="#updates">Latest FIX</a>
+        <a href="#updates">What's new</a>
         <a href="#compatibility">Compatibility</a>
         <a href="https://github.com/xxfalaxx/Quartz-Miner">GitHub</a>
       </div>
@@ -83,7 +83,7 @@
           <a class="button download" id="download" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip">Download for Windows</a>
           <a class="button" href="https://github.com/xxfalaxx/Quartz-Miner">View on GitHub</a>
         </div>
-        <p class="install"><span id="version">v1.0.12 FIX</span> · Windows x64 · 1% developer fee<br>
+        <p class="install"><span id="version">Quartz Miner 1.0</span> · Windows x64 · 1% developer fee<br>
           <a id="checksum" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt">Verify SHA-256</a> · <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/latest">Release notes</a></p>
       </div>
       <figure>
@@ -100,8 +100,8 @@
       </div>
     </section>
     <section id="updates" aria-labelledby="updates-title">
-      <h2 id="updates-title">Latest FIX</h2>
-      <p class="intro">The RTX 4070 Ti can apply qualified voltage and clock profiles with MSI Afterburner closed. Enter 900 mV, 405 MHz memory and 2500, 2550, 2580 or 2600 MHz core, then use the stopped or live apply button.</p>
+      <h2 id="updates-title">What's new</h2>
+      <p class="intro">Titanium opens maximized. Apply a profile directly from the GPU fields when stopped or mining. The panel shows the effective clock when the driver reduces it to respect the configured power cap.</p>
       <div class="cards">
         <figure class="wide-preview">
           <img loading="lazy" src="titanium-active-coin.png" alt="Quantus card highlighted with the Mining badge">
@@ -112,7 +112,7 @@
           <figcaption class="frame">Confirmed and pending balances · simulated data</figcaption>
         </figure>
       </div>
-      <p class="install">Cold start, live change and restart passed on the RTX 4070 Ti in Pearl V3, NOID and Quantus at 895 mV and 405 MHz memory. MSI remains available for manual curve editing. RTX 50 hardware validation is pending. <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v1.0.12">Read the release notes</a></p>
+      <p class="install">On the RTX 4070 Ti, Pearl V3 B24 completed local tests with a 120 W cap applied before start and during work. NVIDIA Studio 621.40 supports the qualified 405 MHz memory profiles. RTX 50 hardware validation is pending. <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v1.0.12">Read the release notes</a></p>
     </section>
 <section id="destinations"><h2>Pool destinations and GPU controls</h2><p>Select a separate receiving address and regional server for each coin. Screenshots show a clean, offline session.</p><div class="cards"><figure><a href="titanium-overclock.png"><img loading="lazy" src="titanium-overclock.png" alt="GPU and overclock controls for cards and model groups"></a><figcaption>GPU and overclock controls for cards and model groups</figcaption></figure><figure><a href="titanium-rplant.png"><img loading="lazy" src="titanium-rplant.png" alt="NOID mining destination on RPlant over TLS"></a><figcaption>NOID mining destination on RPlant over TLS</figcaption></figure><figure><a href="titanium-herominers.png"><img loading="lazy" src="titanium-herominers.png" alt="Quantus mining destination on HeroMiners over TLS"></a><figcaption>Quantus mining destination on HeroMiners over TLS</figcaption></figure></div></section>
     <section class="requirements" id="compatibility" aria-labelledby="compatibility-title">
@@ -140,7 +140,7 @@
         if (!archive || !assets.includes("SHA256SUMS.txt")) return;
         document.querySelector("#download").href = root + tag + "/" + archive;
         document.querySelector("#checksum").href = root + tag + "/SHA256SUMS.txt";
-        document.querySelector("#version").textContent = tag + (archive.endsWith("-FIX.zip") ? " FIX" : "");
+        document.querySelector("#version").textContent = typeof release.name === "string" && release.name.trim() ? release.name : tag;
       } catch {
         // The published fallback links are available when the API is unreachable.
       }

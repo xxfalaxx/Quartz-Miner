@@ -1,8 +1,8 @@
-# Quartz-Miner
+# Quartz Miner 1.0
 
 ![Quartz-Miner logo](images/logo.png)
 
-Quartz-Miner 1.0.12 FIX is a Windows x64 NVIDIA CUDA miner for Pearl V3 (PRL), Parano1d (NOID) and Quantus (QTC). The Titanium panel keeps each coin's wallet and server separate. The developer fee is 1% of connected mining time.
+Quartz Miner 1.0 is a Windows x64 NVIDIA CUDA miner for Pearl V3 (PRL), Parano1d (NOID) and Quantus (QTC). The Titanium panel keeps each coin's wallet and server separate. The developer fee is 1% of connected mining time.
 
 | Coin | Public mining route | Hardware validation |
 | --- | --- | --- |
@@ -40,17 +40,21 @@ Quartz selects the CUDA image by each GPU’s PCI address. In a mixed rig, Ada G
 
 Autotuning is available on the two qualified models. Clock, fan, voltage and power controls depend on the individual card and driver.
 
-## Latest FIX — native NVIDIA overclock on the RTX 4070 Ti
+## What's new in Quartz Miner 1.0
 
-- On the validated NVIDIA Studio 621.40 driver, keep MSI Afterburner closed and enter **900 mV**, **405 MHz** memory and **2500, 2550, 2580 or 2600 MHz** core. Use the normal stopped or live apply button.
-- Quartz uses NVIDIA's core lock and frequency-offset controls. Loaded voltage is checked against **890–910 mV**. The test card reported **895 mV** at all four profiles, with actual core bins of **2505, 2550, 2580 and 2595 MHz**.
-- The extracted panel was checked on the RTX 4070 Ti in Pearl V3, NOID and Quantus for cold apply, live change, a second cold start, and GPU restoration. The local Pearl B24 qualification also checked 18 exact Rust digests with MSI Afterburner closed.
-- For the MSI curve editor, Quartz replaces the previous temporary point when the core or voltage changes. After a successful curve update it closes the editor and minimizes Afterburner.
-- Clean installations use empty accounts, destinations and saved profiles. Run the panel as administrator for GPU controls.
+- Titanium opens maximized and can be restored to a resizable window.
+- Enter core, VRAM, power, fan and voltage in GPU / Overclock. The stopped and live apply buttons use the fields shown. **Apply to all compatible GPUs** also supports live application when all targeted cards are active. GPU model selection, named profiles, thermal controls, and Start and Stop remain available.
+- Confirmed field readings blink briefly. Orange means pending verification or a reported power limit. Green confirms the measurement, and red indicates a rejected or out-of-range value.
+- When NVIDIA reports a user-applied power cap, Quartz shows the actual core frequency and keeps the mining session running. Voltage and thermal protection still apply.
+- On the RTX 4070 Ti with NVIDIA Studio 621.40, the panel can use native V/F settings at 405 MHz memory for the qualified 890 and 900 mV profiles. NVIDIA clock bins can round the request; a 2600 MHz request ran at 2595 MHz without a restrictive cap.
+
+### Validation
+
+The clean Windows ZIP passed the three coin selectors, package integrity, log copying, per-coin profiles, saved OC settings, and blank first-start settings. The RTX 4070 Ti completed Pearl V3 B24 local checks at 120 W before start and after a live core change, with 405 MHz memory and factory restoration. The exact panel and engines also passed cold start, a 120 W live change, stop and restart in the three pool routes on the RTX 4070 Ti. RPlant accepted a NOID share and HeroMiners accepted a Quantus share in the short sessions. Pearl V3 passed the live work and offline verification checks. The latest captures are from the clean panel and use isolated demonstration data. The engine binaries are the same as in the previous public ZIP. RTX 50 hardware qualification is pending.
 
 ## Download Quartz Miner for Windows
 
-1. Download [Quartz-Miner v1.0.12 FIX](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip) and [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt). Compare the archive hash with the published SHA-256.
+1. Download [Quartz Miner 1.0](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip) and [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt). Compare the archive hash with the published SHA-256.
 2. Extract the entire ZIP to a local folder and open `Quartz-Miner.Panel.exe`. The package includes its .NET and Visual C++ runtimes. When Windows requests elevation, GPU controls use the administrator context.
 3. Open **Mining destination**, select a pool and server, and enter the receiving address for the selected coin or a supported Pearl mining username. Apply the destination and give it a name if you want to save it. A fresh installation starts with blank account fields and no saved destinations or GPU profiles.
 4. Choose your GPUs on the **Dashboard**. For Pearl, run **Local test**, then **Start**. Use **GPU / Overclock** for per-card settings, model groups and thermal limits. With mining stopped, use **Reset GPU** to restore the selected card's factory settings. Saved profiles remain available.
@@ -80,7 +84,7 @@ The panel shows **1% Dev-Fee**. Quartz schedules up to 30 seconds of developer m
 
 ## Titanium panel
 
-The Dashboard shows live market and network data from a clean installation with mining stopped. The GPU / Overclock image uses a simulated card and blank settings.
+The Dashboard and GPU / Overclock images show the clean Titanium panel in an isolated demonstration.
 
 ![Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency](titanium-dashboard.png)
 
@@ -107,4 +111,4 @@ Use [Issues → New issue](https://github.com/xxfalaxx/Quartz-Miner/issues/new/c
 2. In Quartz-Miner, select the same GPU and apply the desired overclock values. Use the stopped or live apply button as appropriate.
 3. While mining, verify actual core and memory clocks, voltage, power and temperature. Entering a target does not guarantee the voltage under load.
 
-For manual point editing, use the optional MSI Afterburner editor. Confirm measured voltage under load. The native RTX 4070 Ti profiles above use NVIDIA controls with MSI Afterburner closed.
+Use MSI Afterburner for external curve editing when the native profile is unavailable. Apply the requested settings from GPU / Overclock and confirm measured voltage under load.
