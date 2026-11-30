@@ -1,6 +1,6 @@
 # Quartz Miner 1.0
 
-![Quartz-Miner logo](images/logo.png)
+<img src="images/logo.png" alt="Quartz-Miner logo" width="30%">
 
 Quartz Miner 1.0 is a Windows x64 NVIDIA CUDA miner for Pearl V3 (PRL), Parano1d (NOID) and Quantus (QTC). The Titanium panel keeps each coin's wallet and server separate. The developer fee is 1% of connected mining time.
 
