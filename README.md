@@ -80,7 +80,7 @@ Look for Pearl Research Labs' **PEARL** asset. Some exchanges previously used **
 
 ## Developer fee
 
-The panel shows **1% Dev-Fee**. Quartz schedules up to 30 seconds of developer mining after accruing 49 minutes 30 seconds of connected primary mining. A normal stop saves any time already accrued, including unspent credit from a partial fee window. Pool charges are separate. Local tests do not mine to a pool.
+The panel shows **1% Dev-Fee**. Quartz schedules up to 30 seconds of developer mining after accruing 49 minutes 30 seconds of connected primary mining. Pool charges are separate. Local tests do not mine to a pool no fee.
 
 ## Titanium panel
 
