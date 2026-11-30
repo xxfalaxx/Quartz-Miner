@@ -7,8 +7,8 @@ Quartz Miner 1.0 is a Windows x64 NVIDIA CUDA miner for Pearl V3 (PRL), Parano1d
 | Coin | Public mining route | Hardware validation |
 | --- | --- | --- |
 | Pearl V3 | B24 on RTX 40; compatible NVIDIA models use their own native image | RTX 4070 Ti and RTX 4080 SUPER, including Rust and accepted pool shares in earlier tests |
-| NOID | RPlant, three regional TLS servers | RTX 4070 Ti, Rust-checked work and accepted pool shares |
-| Quantus | HeroMiners, eleven regional TLS servers | RTX 4070 Ti, Rust-checked work and accepted pool shares |
+| NOID | RPlant, Suprnova, InnovLab, TazMining, GB Pool and LuckyPool | RTX 4070 Ti, Rust-checked work and accepted pool shares |
+| Quantus | HeroMiners, Kryptex, 2Miners, Suprnova, Qelvpool, InnovLab and LuckyPool | RTX 4070 Ti, Rust-checked work and accepted pool shares |
 
 Other native targets for NOID and Quantus have offline build coverage. Tests on additional physical GPU models, including RTX 50, are pending.
 
@@ -34,11 +34,20 @@ The table below covers Pearl V3.
 | **RTX 3050 A Laptop GPU reporting 8.9** | Native Ada B24 | Local Rust preflight required; physical and pool tests pending |
 | **Turing RTX 20 (7.5), GTX, AMD and Intel** | Unsupported in this release | The packaged engine requires an Ampere-class CUDA device or later |
 
-Quartz selects the CUDA image by each GPU’s PCI address. In a mixed rig, Ada GPUs keep the optimized B24 kernel while eligible Ampere, Hopper and Blackwell GPUs use the compatibility image. The panel verifies work from each compatibility GPU against Rust before starting pool mining. All selected GPUs share one Stratum connection.
+Quartz selects the CUDA image by each GPU’s PCI address. In a mixed rig, Ada GPUs keep the optimized B24 kernel while eligible Ampere, Hopper and Blackwell GPUs use the compatibility image. The panel verifies work from each compatibility GPU against Rust before starting pool mining. GPUs in a Pearl group share its Stratum connection. NOID and Quantus groups keep their own sessions.
 
 **Mixed-rig test coverage.** A local Stratum test loaded both images on two physical Ada cards. The RTX 4080 SUPER ran B24 and the RTX 4070 Ti was deliberately assigned the compatibility image. An independent Rust verifier accepted 12 distinct proofs across the two cards. Physical rigs combining different GPU generations are still awaiting testing. [NVIDIA GPU compute capabilities](https://developer.nvidia.com/cuda/gpus)
 
 Autotuning is available on the two qualified models. Clock, fan, voltage and power controls depend on the individual card and driver.
+
+## Multicoin mining and expanded pool support
+
+- In **Pools & destinations**, enable **Multicoin**, then configure and apply one destination per coin.
+- Assign each GPU to one coin group. Select one or more groups to start or stop. First unassign a GPU from its current group if you plan to move it.
+- The dashboard shows active coin badges and per-GPU hashrate and efficiency. Manual pools and named destination profiles are available for each coin. SOLO remains opt-in where supported.
+- First-job decoding was verified for the added built-in pools. Accepted-share tests for this ZIP covered Pearl and Quantus on HeroMiners and NOID on RPlant.
+
+The final panel and engine binaries passed sequential hardware tests on one **RTX 4070 Ti** with the fan target at 90%. Each coin showed live rate and efficiency, recorded an accepted share, and restored automatic fan control and the factory power limit after stopping. A clean Windows ZIP extraction passed the ten-GPU simulated start, stop and ownership tests. Physical concurrency across different cards is pending. RTX 50 hardware testing remains pending.
 
 ## What's new in Quartz Miner 1.0
 
@@ -50,11 +59,11 @@ Autotuning is available on the two qualified models. Clock, fan, voltage and pow
 
 ### Validation
 
-The clean Windows ZIP passed the three coin selectors, package integrity, log copying, per-coin profiles, saved OC settings, and blank first-start settings. The RTX 4070 Ti completed Pearl V3 B24 local checks at 120 W before start and after a live core change, with 405 MHz memory and factory restoration. The exact panel and engines also passed cold start, a 120 W live change, stop and restart in the three pool routes on the RTX 4070 Ti. RPlant accepted a NOID share and HeroMiners accepted a Quantus share in the short sessions. Pearl V3 passed the live work and offline verification checks. The latest captures are from the clean panel and use isolated demonstration data. The engine binaries are the same as in the previous public ZIP. RTX 50 hardware qualification is pending.
+The clean Windows ZIP passed the three coin selectors, package integrity, log copying, per-coin profiles, saved OC settings, and blank first-start settings. The RTX 4070 Ti completed Pearl V3 B24 local checks at 120 W before start and after a live core change, with 405 MHz memory and factory restoration. The previous public build also passed cold start, a 120 W live change, stop and restart in the three pool routes on the RTX 4070 Ti. RPlant accepted a NOID share and HeroMiners accepted a Quantus share in the short sessions. Pearl V3 passed the live work and offline verification checks. The latest captures are from the clean panel and use isolated demonstration data. RTX 50 hardware qualification is pending.
 
 ## Download Quartz Miner for Windows
 
-1. Download [Quartz Miner 1.0](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip) and [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt). Compare the archive hash with the published SHA-256.
+1. Download [Quartz Miner 1.0](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip) and [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt). Compare the archive hash with the published SHA-256. The current ZIP is `53da82d747734a661588736bc96af9093ff35033ad85382e6fd018ea5515ac66`.
 2. Extract the entire ZIP to a local folder and open `Quartz-Miner.Panel.exe`. The package includes its .NET and Visual C++ runtimes. When Windows requests elevation, GPU controls use the administrator context.
 3. Open **Mining destination**, select a pool and server, and enter the receiving address for the selected coin or a supported Pearl mining username. Apply the destination and give it a name if you want to save it. A fresh installation starts with blank account fields and no saved destinations or GPU profiles.
 4. Choose your GPUs on the **Dashboard**. For Pearl, run **Local test**, then **Start**. Use **GPU / Overclock** for per-card settings, model groups and thermal limits. With mining stopped, use **Reset GPU** to restore the selected card's factory settings. Saved profiles remain available.
@@ -84,7 +93,11 @@ The panel shows **1% Dev-Fee**. Quartz schedules up to 30 seconds of developer m
 
 ## Titanium panel
 
-The Dashboard and GPU / Overclock images show the clean Titanium panel in an isolated demonstration.
+The two new captures show the actual Titanium panel with simulated readings. They illustrate the interface and do not represent a concurrent physical rig test.
+
+![Titanium Dashboard with three active coin groups and per-GPU efficiency](images/dashboard-multicoin.png)
+
+![Multicoin GPU assignments and manual pool configuration](images/pools-multicoin.png)
 
 ![Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency](titanium-dashboard.png)
 
