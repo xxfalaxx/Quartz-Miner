@@ -60,7 +60,7 @@
     @media(max-width:850px) { .hero,.requirements { grid-template-columns:1fr; } .intro { max-width:55ch; } }
     @media(max-width:635px) { .wrap { width:calc(100% - 2rem); } .cards { grid-template-columns:1fr; } nav { padding-block:.75rem; } }
   </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quartz-Miner", "softwareVersion": "1.0", "operatingSystem": "Windows x64", "applicationCategory": "UtilitiesApplication", "url": "https://xxfalaxx.github.io/Quartz-Miner/", "screenshot": ["https://xxfalaxx.github.io/Quartz-Miner/titanium-dashboard.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-overclock.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-rplant.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-herominers.png"], "featureList": ["Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency", "GPU and overclock controls for cards and model groups", "NOID mining destination on RPlant over TLS", "Quantus mining destination on HeroMiners over TLS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quartz-Miner", "softwareVersion": "1.1", "operatingSystem": "Windows x64", "applicationCategory": "UtilitiesApplication", "url": "https://xxfalaxx.github.io/Quartz-Miner/", "screenshot": ["https://xxfalaxx.github.io/Quartz-Miner/titanium-dashboard.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-overclock.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-rplant.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-herominers.png"], "featureList": ["Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency", "GPU and overclock controls for cards and model groups", "NOID mining destination on RPlant over TLS", "Quantus mining destination on HeroMiners over TLS"]}</script>
 </head>
 <body>
   <header>
@@ -80,15 +80,15 @@
         <h1>Pearl, NOID and Quantus <span>on NVIDIA.</span></h1>
         <p class="intro">Mine Pearl V3, NOID or Quantus on Windows. Choose a regional server, follow accepted shares and tune each GPU in the Titanium panel.</p>
         <div class="actions">
-          <a class="button download" id="download" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip">Download for Windows</a>
+          <a class="button download" id="download" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/Quartz-Miner-1.1-Windows-x64.zip">Download for Windows</a>
           <a class="button" href="https://github.com/xxfalaxx/Quartz-Miner">View on GitHub</a>
         </div>
-        <p class="install"><span id="version">Quartz Miner 1.0</span> · Windows x64 · 1% developer fee<br>
-          <a id="checksum" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt">Verify SHA-256</a> · <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/latest">Release notes</a></p>
+        <p class="install"><span id="version">Quartz Miner 1.1</span> · Windows x64 · 1% developer fee<br>
+          <a id="checksum" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/SHA256SUMS.txt">Verify SHA-256</a> · <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/latest">Release notes</a></p>
       </div>
       <figure>
-        <figcaption class="frame">Titanium dashboard · offline</figcaption>
-        <img src="titanium-dashboard.png" alt="Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency">
+        <figcaption class="frame">Titanium 1.1 dashboard · simulated readings</figcaption>
+        <img src="images/dashboard-multicoin.png" alt="Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency">
       </figure>
     </div>
     <section id="features" aria-labelledby="features-title">
@@ -101,7 +101,7 @@
     </section>
     <section id="updates" aria-labelledby="updates-title">
       <h2 id="updates-title">What's new</h2>
-      <p class="intro">Titanium opens maximized. Apply a profile directly from the GPU fields when stopped or mining. The panel shows the effective clock when the driver reduces it to respect the configured power cap.</p>
+      <p class="intro">Titanium 1.1 shows the hashrate of each active coin group. Quantus reuses the job prefix when checking candidates. The ZIP also includes a local Pearl V4 diagnostic with a reproducible work sample and Rust verification.</p>
       <div class="cards">
         <figure class="wide-preview">
           <img loading="lazy" src="titanium-active-coin.png" alt="Quantus card highlighted with the Mining badge">
@@ -112,7 +112,7 @@
           <figcaption class="frame">Confirmed and pending balances · simulated data</figcaption>
         </figure>
       </div>
-      <p class="install">On the RTX 4070 Ti, Pearl V3 B24 completed local tests with a 120 W cap applied before start and during work. NVIDIA Studio 621.40 supports the qualified 405 MHz memory profiles. RTX 50 hardware validation is pending. <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v1.0.12">Read the release notes</a></p>
+      <p class="install">On the RTX 4070 Ti, Pearl V3 B24 completed local tests with a 120 W cap applied before start and during work. NVIDIA Studio 621.40 supports the qualified 405 MHz memory profiles. RTX 50 hardware validation is pending. <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v1.1">Read the release notes</a></p>
     </section>
 <section id="destinations"><h2>Pool destinations and GPU controls</h2><p>Select a separate receiving address and regional server for each coin. Screenshots show a clean, offline session.</p><div class="cards"><figure><a href="titanium-overclock.png"><img loading="lazy" src="titanium-overclock.png" alt="GPU and overclock controls for cards and model groups"></a><figcaption>GPU and overclock controls for cards and model groups</figcaption></figure><figure><a href="titanium-rplant.png"><img loading="lazy" src="titanium-rplant.png" alt="NOID mining destination on RPlant over TLS"></a><figcaption>NOID mining destination on RPlant over TLS</figcaption></figure><figure><a href="titanium-herominers.png"><img loading="lazy" src="titanium-herominers.png" alt="Quantus mining destination on HeroMiners over TLS"></a><figcaption>Quantus mining destination on HeroMiners over TLS</figcaption></figure></div></section>
     <section class="requirements" id="compatibility" aria-labelledby="compatibility-title">
@@ -120,7 +120,7 @@
       <dl>
         <dt>Tested on hardware</dt><dd>RTX 4070 Ti on all three coins and RTX 4080 SUPER on Pearl V3, with accepted Pearl V3 pool work.</dd>
         <dt>Compatibility mode</dt><dd>Eligible RTX 30, RTX 50, Hopper and Blackwell cards. Physical qualification is pending. Eligible Ada GPUs retain B24 in mixed rigs.</dd>
-        <dt>Pearl V4 / FP8</dt><dd>Experimental Ada routing has passed local tests. Pearl V3 is the public Pearl route.</dd>
+        <dt>Pearl V4 / FP8</dt><dd>Optional offline diagnostic tested on the RTX 4070 Ti. Use Pearl V3 for pool mining.</dd>
       </dl>
     </section>
     <footer><span>Quartz-Miner</span><div class="links"><a href="https://github.com/xxfalaxx/Quartz-Miner/issues/new/choose">Report a bug</a><a href="https://github.com/xxfalaxx/Quartz-Miner/discussions/1">Share test results</a></div></footer>
@@ -133,10 +133,10 @@
         if (!response.ok) return;
         const release = await response.json();
         const tag = release.tag_name;
-        if (typeof tag !== "string" || !/^v\d+\.\d+\.\d+$/.test(tag) || !Array.isArray(release.assets)) return;
+        if (typeof tag !== "string" || !/^v\d+\.\d+(?:\.\d+)?$/.test(tag) || !Array.isArray(release.assets)) return;
         const assets = release.assets.map(asset => asset.name);
         const prefix = "Quartz-Miner-" + tag + "-win-x64";
-        const archive = [prefix + "-FIX.zip", prefix + ".zip"].find(name => assets.includes(name));
+        const archive = ["Quartz-Miner-" + tag.slice(1) + "-Windows-x64.zip", prefix + "-FIX.zip", prefix + ".zip"].find(name => assets.includes(name));
         if (!archive || !assets.includes("SHA256SUMS.txt")) return;
         document.querySelector("#download").href = root + tag + "/" + archive;
         document.querySelector("#checksum").href = root + tag + "/SHA256SUMS.txt";

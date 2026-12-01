@@ -1,8 +1,8 @@
-# Quartz Miner 1.0
+# Quartz Miner 1.1
 
 <img src="images/logo.png" alt="Quartz-Miner logo" width="30%">
 
-Quartz Miner 1.0 is a Windows x64 NVIDIA CUDA miner for Pearl V3 (PRL), Parano1d (NOID) and Quantus (QTC). The Titanium panel keeps each coin's wallet and server separate. The developer fee is 1% of connected mining time.
+Quartz Miner 1.1 is a Windows x64 NVIDIA CUDA miner for Pearl V3 (PRL), Parano1d (NOID) and Quantus (QTC). The Titanium panel keeps each coin's wallet and server separate. The developer fee is 1% of connected mining time.
 
 | Coin | Public mining route | Hardware validation |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Other native targets for NOID and Quantus have offline build coverage. Tests on 
 
 ## Pearl V4 / FP8 development status
 
-Quartz integrates experimental V4 job and GPU routing. In local PearlGateway tests, a factory-profile RTX 4070 Ti computed fresh FP8 tickets for V4 jobs. Rust verified each proof before submission and the receiving service verified the same bytes. When the job changed during CUDA execution, Quartz withheld the superseded proof and sent only the current one.
+The ZIP includes an optional offline V4 search tool and a regtest job under v4-local/. Its README gives the command for a verified 512-candidate run on the RTX 4070 Ti. Quartz integrates experimental V4 job and GPU routing. In local PearlGateway tests, a factory-profile RTX 4070 Ti computed fresh FP8 tickets for V4 jobs. Rust verified each proof before submission and the receiving service verified the same bytes. When the job changed during CUDA execution, Quartz withheld the superseded proof and sent only the current one.
 
 **For Pearl, the public ZIP mines V3.** B24 remains the production engine for eligible Ada GPUs. FP8 Ada is disabled in production pending Pearl profile admission and validation with a compatible testnet pool. Local gateway results do not establish mainnet or pool support. RTX 50 hardware testing is pending.
 
@@ -22,7 +22,7 @@ Quartz integrates experimental V4 job and GPU routing. In local PearlGateway tes
 
 The table below covers Pearl V3.
 
-| GPU family | Engine in 1.0.12 | Validation |
+| GPU family | Engine in 1.1 | Validation |
 | --- | --- | --- |
 | **RTX 4070 Ti and RTX 4080 SUPER** | Optimized B24 (Ada SM 8.9) | Both models tested on hardware with Rust-verified work and accepted Pearl V3 pool shares |
 | **Other RTX 40 and Ada workstation GPUs** | Optimized B24 (Ada SM 8.9) | Physical testing on other models is pending. Quartz checks each unqualified card locally before pool mining |
@@ -47,9 +47,20 @@ Autotuning is available on the two qualified models. Clock, fan, voltage and pow
 - The dashboard shows active coin badges and per-GPU hashrate and efficiency. Manual pools and named destination profiles are available for each coin. SOLO remains opt-in where supported.
 - First-job decoding was verified for the added built-in pools. Accepted-share tests for this ZIP covered Pearl and Quantus on HeroMiners and NOID on RPlant.
 
-The final panel and engine binaries passed sequential hardware tests on one **RTX 4070 Ti** with the fan target at 90%. Each coin showed live rate and efficiency, recorded an accepted share, and restored automatic fan control and the factory power limit after stopping. A clean Windows ZIP extraction passed the ten-GPU simulated start, stop and ownership tests. Physical concurrency across different cards is pending. RTX 50 hardware testing remains pending.
+A clean extraction of the published 1.1 package passed sequential pooled hardware tests on one **RTX 4070 Ti** at 2,595 MHz core, 810 MHz memory, and 890 mV observed, with 90% fan targets. Pearl V3 and Quantus each received an accepted share on HeroMiners, and NOID received an accepted share on RPlant. Each session displayed live rate and efficiency, then cleared both when stopped. The power limit and operator curve were preserved, and the original core lock was restored at the end. These clocks describe the test profile. The production engines use the hardware-supported settings chosen by the operator. A clean Windows ZIP extraction passed the ten-GPU simulated start, stop and ownership tests. Physical concurrency across different cards is pending. RTX 50 hardware testing remains pending.
 
-## What's new in Quartz Miner 1.0
+## What's new in Quartz Miner 1.1
+
+- The Titanium dashboard displays local hashrate on each active coin card, including simultaneous mining groups. Pearl V3 uses TH/s. Quantus and NOID use MH/s.
+- The Quantus CPU verifier reuses the prepared header and nonce prefix when checking candidates from the same job. The exact verifier matched 4,288 differential cases. The timings apply to CPU verification.
+- An optional local Pearl V4/FP8 diagnostic for the RTX 4070 Ti includes resident GPU quantization, a reproducible job fixture and Rust verification. On the recorded regtest workload the local search improved from 9,847 to 16,956 candidates/s and from 611 to 925 candidates per GPU board joule. CPU power and certificate generation are outside that measurement. See v4-local/README.md. Public-pool V4 qualification and native Ada consensus approval remain pending.
+- The existing Pearl V3 B24 path, pool identities, fixed 1% developer fee and user-settings directory retain the public 1.0 behavior. New physical performance checks cover the RTX 4070 Ti. RTX 50 physical qualification remains pending.
+
+The offline FP8 diagnostic reuses the authenticated B operand and fixed noise within one job. In eight matched RTX 4070 Ti regtest windows at 810 MHz memory, the prepared verifier processed 19,863 candidates/s at 24.11 W of GPU board power, up from 16,733 candidates/s at 22.97 W. Efficiency rose from 728 to 824 candidates per board joule. Rust checked every winner, the audited outputs matched, and a fresh local node accepted the resulting certificate. These figures describe the offline V4 diagnostic.
+
+The local V4 diagnostic prepares at most one batch ahead and discards a prepared batch whenever the requested seed no longer matches. On the RTX 4070 Ti at 810 MHz memory, eight matched windows produced identical tickets, raising throughput from 19,308 to 20,391 candidates/s and efficiency from 809 to 840 candidates per GPU board joule.
+
+### GPU controls from 1.0
 
 - Titanium opens maximized and can be restored to a resizable window.
 - Enter core, VRAM, power, fan and voltage in GPU / Overclock. The stopped and live apply buttons use the fields shown. **Apply to all compatible GPUs** also supports live application when all targeted cards are active. GPU model selection, named profiles, thermal controls, and Start and Stop remain available.
@@ -59,11 +70,13 @@ The final panel and engine binaries passed sequential hardware tests on one **RT
 
 ### Validation
 
-The clean Windows ZIP passed the three coin selectors, package integrity, log copying, per-coin profiles, saved OC settings, and blank first-start settings. The RTX 4070 Ti completed Pearl V3 B24 local checks at 120 W before start and after a live core change, with 405 MHz memory and factory restoration. The previous public build also passed cold start, a 120 W live change, stop and restart in the three pool routes on the RTX 4070 Ti. RPlant accepted a NOID share and HeroMiners accepted a Quantus share in the short sessions. Pearl V3 passed the live work and offline verification checks. The latest captures are from the clean panel and use isolated demonstration data. RTX 50 hardware qualification is pending.
+The packaged 1.1 panel passed clean-start, saved profile, manual pool, per-coin rate and selective-stop checks with simulated GPU groups. On one physical RTX 4070 Ti the local V4 tool found five hits in 512 candidates. The fast and audited runs selected seed 488454 and produced the same witness as the certified local fixture. The three compiled fee destinations authorized over TLS and supplied compatible work. This connectivity check did not submit fee shares.
+
+The preceding 1.0 release passed the three coin selectors, package integrity, log copying, per-coin profiles, saved OC settings, and blank first-start settings. The RTX 4070 Ti completed Pearl V3 B24 local checks at 120 W before start and after a live core change, with 405 MHz memory and factory restoration. The previous public build also passed cold start, a 120 W live change, stop and restart in the three pool routes on the RTX 4070 Ti. RPlant accepted a NOID share and HeroMiners accepted a Quantus share in the short sessions. Pearl V3 passed the live work and offline verification checks. The latest captures are from the clean panel and use isolated demonstration data. RTX 50 hardware qualification is pending.
 
 ## Download Quartz Miner for Windows
 
-1. Download [Quartz Miner 1.0](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/Quartz-Miner-v1.0.12-win-x64-FIX.zip) and [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.0.12/SHA256SUMS.txt). Compare the archive hash with the published SHA-256. The current ZIP is `53da82d747734a661588736bc96af9093ff35033ad85382e6fd018ea5515ac66`.
+1. Download [Quartz Miner 1.1](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/Quartz-Miner-1.1-Windows-x64.zip) and [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/SHA256SUMS.txt). Compare the archive hash with the published SHA-256. The current ZIP is `4970a6567e24ad2a9a60af51e075c63f53bd98e3029cbc9b74bd4e793c23c330`.
 2. Extract the entire ZIP to a local folder and open `Quartz-Miner.Panel.exe`. The package includes its .NET and Visual C++ runtimes. When Windows requests elevation, GPU controls use the administrator context.
 3. Open **Mining destination**, select a pool and server, and enter the receiving address for the selected coin or a supported Pearl mining username. Apply the destination and give it a name if you want to save it. A fresh installation starts with blank account fields and no saved destinations or GPU profiles.
 4. Choose your GPUs on the **Dashboard**. For Pearl, run **Local test**, then **Start**. Use **GPU / Overclock** for per-card settings, model groups and thermal limits. With mining stopped, use **Reset GPU** to restore the selected card's factory settings. Saved profiles remain available.
@@ -89,11 +102,11 @@ Look for Pearl Research Labs' **PEARL** asset. Some exchanges previously used **
 
 ## Developer fee
 
-The panel shows **1% Dev-Fee**. Quartz schedules up to 30 seconds of developer mining after accruing 49 minutes 30 seconds of connected primary mining. Pool charges are separate. Local tests do not mine to a pool no fee.
+The panel shows **1% Dev-Fee**. Quartz schedules up to 30 seconds of developer mining after accruing 49 minutes 30 seconds of connected primary mining. Pool charges are separate. The developer fee applies to connected pool mining. Local tests carry no fee.
 
 ## Titanium panel
 
-The two new captures show the actual Titanium panel with simulated readings. They illustrate the interface and do not represent a concurrent physical rig test.
+The first two screenshots show the 1.1 Titanium panel with simulated readings. They illustrate the interface and do not represent a concurrent physical rig test.
 
 ![Titanium Dashboard with three active coin groups and per-GPU efficiency](images/dashboard-multicoin.png)
 
@@ -125,3 +138,5 @@ Use [Issues → New issue](https://github.com/xxfalaxx/Quartz-Miner/issues/new/c
 3. While mining, verify actual core and memory clocks, voltage, power and temperature. Entering a target does not guarantee the voltage under load.
 
 Use MSI Afterburner for external curve editing when the native profile is unavailable. Apply the requested settings from GPU / Overclock and confirm measured voltage under load.
+
+
