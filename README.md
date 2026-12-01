@@ -4,6 +4,8 @@
 
 Quartz Miner 1.1 is a Windows x64 NVIDIA CUDA miner for Pearl V3 (PRL), Parano1d (NOID) and Quantus (QTC). The Titanium panel keeps each coin's wallet and server separate. The developer fee is 1% of connected mining time.
 
+**[Download the Windows x64 ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/Quartz-Miner-1.1-Windows-x64.zip)** · [SHA-256](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/SHA256SUMS.txt) · [Release notes](https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v1.1) · [Project website](https://xxfalaxx.github.io/Quartz-Miner/)
+
 | Coin | Public mining route | Hardware validation |
 | --- | --- | --- |
 | Pearl V3 | B24 on RTX 40; compatible NVIDIA models use their own native image | RTX 4070 Ti and RTX 4080 SUPER, including Rust and accepted pool shares in earlier tests |
@@ -47,9 +49,12 @@ Autotuning is available on the two qualified models. Clock, fan, voltage and pow
 - The dashboard shows active coin badges and per-GPU hashrate and efficiency. Manual pools and named destination profiles are available for each coin. SOLO remains opt-in where supported.
 - First-job decoding was verified for the added built-in pools. Accepted-share tests for this ZIP covered Pearl and Quantus on HeroMiners and NOID on RPlant.
 
-A clean extraction of the published 1.1 package passed sequential pooled hardware tests on one **RTX 4070 Ti** at 2,595 MHz core, 810 MHz memory, and 890 mV observed, with 90% fan targets. Pearl V3 and Quantus each received an accepted share on HeroMiners, and NOID received an accepted share on RPlant. Each session displayed live rate and efficiency, then cleared both when stopped. The power limit and operator curve were preserved, and the original core lock was restored at the end. These clocks describe the test profile. The production engines use the hardware-supported settings chosen by the operator. A clean Windows ZIP extraction passed the ten-GPU simulated start, stop and ownership tests. Physical concurrency across different cards is pending. RTX 50 hardware testing remains pending.
+The current 1.1 ZIP passed clean-start, accepted-share, Stop and restart checks on a single **RTX 4070 Ti** with NVIDIA driver **621.47**. Pearl V3 B24 and Quantus received accepted shares on HeroMiners. NOID received an accepted share on RPlant. Each session displayed rate and efficiency, cleared live readings after Stop and restored automatic fan control. The test used factory clocks and power, with temporary fan targets of 70% for Pearl and 90% for NOID and Quantus. Physical multi-GPU and RTX 50 qualification are pending. [Release notes](https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v1.1)
 
 ## What's new in Quartz Miner 1.1
+
+- The performance chart plots local and effective pool hashrate with separate peaks and averages.
+- The HeroMiners Pearl PPS+ wallet card shows credited share earnings and maturing rounds.
 
 - The Titanium dashboard displays local hashrate on each active coin card, including simultaneous mining groups. Pearl V3 uses TH/s. Quantus and NOID use MH/s.
 - The Quantus CPU verifier reuses the prepared header and nonce prefix when checking candidates from the same job. The exact verifier matched 4,288 differential cases. The timings apply to CPU verification.
@@ -76,13 +81,13 @@ The preceding 1.0 release passed the three coin selectors, package integrity, lo
 
 ## Download Quartz Miner for Windows
 
-1. Download [Quartz Miner 1.1](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/Quartz-Miner-1.1-Windows-x64.zip) and [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/SHA256SUMS.txt). Compare the archive hash with the published SHA-256. The current ZIP is `4970a6567e24ad2a9a60af51e075c63f53bd98e3029cbc9b74bd4e793c23c330`.
+1. Download [Quartz Miner 1.1](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/Quartz-Miner-1.1-Windows-x64.zip) and [SHA256SUMS.txt](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v1.1/SHA256SUMS.txt). Compare the archive hash with the published SHA-256. The current ZIP is `b789972475771848ae04411f1fef27cfad8cda4c6037e82c2f8dc75912774b75`.
 2. Extract the entire ZIP to a local folder and open `Quartz-Miner.Panel.exe`. The package includes its .NET and Visual C++ runtimes. When Windows requests elevation, GPU controls use the administrator context.
 3. Open **Mining destination**, select a pool and server, and enter the receiving address for the selected coin or a supported Pearl mining username. Apply the destination and give it a name if you want to save it. A fresh installation starts with blank account fields and no saved destinations or GPU profiles.
 4. Choose your GPUs on the **Dashboard**. For Pearl, run **Local test**, then **Start**. Use **GPU / Overclock** for per-card settings, model groups and thermal limits. With mining stopped, use **Reset GPU** to restore the selected card's factory settings. Saved profiles remain available.
 5. Use **Stop** before closing the panel. The panel attempts to restore settings it applied for the mining session.
 
-Windows x64 and a supported NVIDIA display driver are required. Driver 621.24 was used for qualification. NVIDIA driver branch R620 or later is recommended for the included CUDA 13.5 images. Normal mining uses the bundled runtimes and requires no CUDA Toolkit, Python, Rust, or separate .NET installation. The optional external voltage-curve control requires a compatible MSI Afterburner installation on cards without native calibrated voltage controls. [CUDA driver requirements](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/)
+Windows x64 and a supported NVIDIA display driver are required. The current 1.1 package was validated on driver 621.47. NVIDIA driver branch R620 or later is recommended for the included CUDA 13.5 images. Normal mining uses the bundled runtimes and requires no CUDA Toolkit, Python, Rust, or separate .NET installation. The optional external voltage-curve control requires a compatible MSI Afterburner installation on cards without native calibrated voltage controls. [CUDA driver requirements](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/)
 
 ## Create a Pearl wallet
 
@@ -106,9 +111,13 @@ The panel shows **1% Dev-Fee**. Quartz schedules up to 30 seconds of developer m
 
 ## Titanium panel
 
-The first two screenshots show the 1.1 Titanium panel with simulated readings. They illustrate the interface and do not represent a concurrent physical rig test.
+The first two images show the published 1.1 panel with simulated readings.
 
-![Titanium Dashboard with three active coin groups and per-GPU efficiency](images/dashboard-multicoin.png)
+![Titanium 1.1 dashboard with local and effective pool hashrate](images/titanium-1.1-performance.png)
+
+![Pearl PPS+ wallet display showing pending payout and share earnings](images/titanium-1.1-pearl-pps.png)
+
+### Additional panel views
 
 ![Multicoin GPU assignments and manual pool configuration](images/pools-multicoin.png)
 
