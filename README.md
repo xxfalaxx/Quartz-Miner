@@ -19,6 +19,22 @@ Quartz Miner is a Windows x64 NVIDIA CUDA miner for **Pearl V3 (PRL)**, **Parano
 
 The two workers share one GPU. NEB works on TESS jobs and Pearl uses the board during Kepler or when no eligible NEB work is available. The NEB dual efficiency reading uses its work and total sampled board energy over the same window, including standby. Rates in TH/s and MH/s describe different work and should be read independently.
 
+## Live dual mining and pool settings
+
+These screenshots were taken during a Pearl + NEB/TESS session on an RTX 4070 Ti.
+
+![Quartz Miner showing Pearl and NEB marked Mining](images/quartz-2.0-live-dual-coins.png)
+
+Both coins are enabled. When NEB is waiting for its next TESS job, its card retains the last active rate.
+
+![Dual destination editor with HeroMiners Pool selected for Pearl and Rabid Pool Solo selected for NEB](images/quartz-2.0-live-dual-pool-editor.png)
+
+In **Pools & destinations → Edit dual destinations**, choose a pool and a mode separately for each coin. This session uses HeroMiners in Pool mode for PRL and Rabid Pool in SOLO mode for NEB.
+
+![Connected pools with separate PRL and NEB difficulties and pings](images/quartz-2.0-live-dual-connections.png)
+
+Check the sidebar for both connections, each pool's assigned share difficulty and its current ping.
+
 ## Built-in pools by coin
 
 | Coin | Selectable pools |
