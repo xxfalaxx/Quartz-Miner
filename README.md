@@ -10,6 +10,8 @@ Quartz Miner is a Windows x64 NVIDIA CUDA miner for **Pearl V3 (PRL)**, **Parano
 
 ## How to start Pearl + NEB/TESS
 
+[Dual setup screenshot](images/quartz-2.0-dual-setup.png)
+
 1. In **Pools & destinations**, select **Dual · Pearl V3 + NEB/TESS…** and select one supported SM89 GPU. Leave separate Multicoin groups off for this mode.
 2. Enter your Pearl wallet or supported pool identity and your NEB wallet. Select a separate server for each coin. NEB uses the configured 2Miners pooled route.
 3. Select **Start dual**. The Pool sidebar displays both connections. Shares, difficulties, pings, charts and candidate counts are labeled by coin.
