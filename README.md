@@ -13,11 +13,22 @@ Quartz Miner is a Windows x64 NVIDIA CUDA miner for **Pearl V3 (PRL)**, **Parano
 [Dual setup screenshot](images/quartz-2.0-dual-setup.png)
 
 1. In **Pools & destinations**, select **Dual · Pearl V3 + NEB/TESS…** and select one supported SM89 GPU. Leave separate Multicoin groups off for this mode.
-2. Enter your Pearl wallet or supported pool identity and your NEB wallet. Select a separate server for each coin. NEB uses the configured 2Miners pooled route.
+2. Enter your Pearl wallet or supported pool identity and your NEB wallet. Select a separate server for each coin. Each coin can use a different pool operator and mining mode.
 3. Select **Start dual**. The Pool sidebar displays both connections. Shares, difficulties, pings, charts and candidate counts are labeled by coin.
 4. Select **Stop** to end both workers.
 
 The two workers share one GPU. NEB works on TESS jobs and Pearl uses the board during Kepler or when no eligible NEB work is available. The NEB dual efficiency reading uses its work and total sampled board energy over the same window, including standby. Rates in TH/s and MH/s describe different work and should be read independently.
+
+## Built-in pools by coin
+
+| Coin | Selectable pools |
+| --- | --- |
+| Pearl V3 (PRL) | LuckyPool, 2Miners, HeroMiners, Kryptex, PearlHash, PearlFortune, Peryn.ai |
+| Quantus (QTC) | HeroMiners, Kryptex, 2Miners, Suprnova, Qelvpool, InnovLab, LuckyPool |
+| Parano1d (NOID) | RPlant, Suprnova, InnovLab, TazMining, LuckyPool |
+| Neural Engine Byte (NEB) | 2Miners, AethelBlock, BaikalMine, Cryo Pool, FoglePool, HimPool, InnovLab, ION Pool, KoboldPool, LuckyPool, PearlHash, Rabid Pool, Rellik Pool (beta), Suprnova, VeinPool |
+
+In dual mode, choose the pool, regional server, payout address and mining mode independently for each coin. For example, run PRL in Pool mode on HeroMiners and NEB in SOLO mode on Rabid Pool (neb.rabidmining.com:3471). Open Edit dual destinations to change the active setup. Pool and SOLO availability varies by provider.
 
 ## Upgrade from 1.1
 
