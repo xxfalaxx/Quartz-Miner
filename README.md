@@ -1,16 +1,22 @@
-# Quartz Miner 2.0
+# Quartz Miner 2.1
 
 <img src="images/logo.png" alt="Quartz-Miner logo" width="30%">
 
 Quartz Miner is a Windows x64 NVIDIA CUDA miner for **Pearl V3 (PRL)**, **Parano1d (NOID)**, **Quantus (QTC)** and **Neural Engine Byte (NEB)**. The Titanium panel supports separate GPU groups and Pearl + NEB/TESS dual mining on one supported Ada GPU. The fixed developer fee is 1% of connected mining time.
 
-**[Download the Windows x64 ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.0/Quartz-Miner-v2.0-win-x64.zip)** · [SHA-256](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.0/SHA256SUMS.txt) · [Release notes](https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.0) · [User manual](USER-MANUAL.md)
+**[Download the Windows x64 ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.1/Quartz-Miner-v2.1-win-x64.zip)** · [SHA-256](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.1/SHA256SUMS.txt) · [Release notes](https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.1) · [User manual](USER-MANUAL.md)
 
-![Quartz Miner 2.0 dual Dashboard with simulated data](images/quartz-2.0-dual-dashboard.png)
+Version 2.1 draws solid local hashrate lines and dashed effective pool rates, with separate charts for Pearl and NEB/TESS in Dual.
+
+> **NEB compatibility: this build cannot mine combined Kepler+TESS jobs from NEB block 30,420. From that height, use Pearl-only or another supported coin until a compatible build is available.**
+
+[GPU and OC profiles](images/quartz-2.1-gpu-oc.png)
+
+![Quartz Miner 2.1 dual Dashboard with simulated data](images/quartz-2.1-dual-dashboard.png)
 
 ## How to start Pearl + NEB/TESS
 
-[Dual setup screenshot](images/quartz-2.0-dual-setup.png)
+[Dual setup screenshot](images/quartz-2.1-dual-setup.png)
 
 1. In **Pools & destinations**, select **Dual · Pearl V3 + NEB/TESS…** and select one supported SM89 GPU. Leave separate Multicoin groups off for this mode.
 2. Enter your Pearl wallet or supported pool identity and your NEB wallet. Select a separate server for each coin. Each coin can use a different pool operator and mining mode.
@@ -48,7 +54,7 @@ In dual mode, choose the pool, regional server, payout address and mining mode i
 
 ## Upgrade from 1.1
 
-Stop mining and close 1.1. Extract 2.0 into a separate folder. To keep your destinations, wallets and overclock profiles, copy only the **user-settings** folder alongside the new **Quartz-Miner.Panel.exe** before opening it. For clean settings, leave it empty. Launch the new panel and approve Windows administrator access.
+Stop mining and close the previous version. Extract 2.1 into a separate folder. To keep your destinations, wallets and overclock profiles, copy only the **user-settings** folder alongside the new **Quartz-Miner.Panel.exe** before opening it. For clean settings, leave it empty. Launch the new panel and approve Windows administrator access.
 
 ## Mining and validation
 

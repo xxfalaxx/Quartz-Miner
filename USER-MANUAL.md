@@ -1,13 +1,17 @@
-# Quartz Miner 2.0 for Windows x64
+# Quartz Miner 2.1 for Windows x64
 
 Quartz Miner provides a Windows panel for Pearl V3 (PRL), Parano1d (NOID), Quantus (QTC) and Neural Engine Byte (NEB). The ZIP includes the desktop runtime. It requires an eligible NVIDIA GPU and driver.
 
 ## Install or upgrade
 
 1. Stop the miner and close the previous version.
-2. Extract the entire 2.0 ZIP into a new writable folder and keep the old installation as a backup.
+2. Extract the entire 2.1 ZIP into a new writable folder and keep the old installation as a backup.
 3. For an upgrade, copy the **entire `user-settings` folder** from the old installation next to the new `Quartz-Miner.Panel.exe` before first launch. A clean installation starts with empty identities, destinations and overclock profiles.
 4. Open **Quartz-Miner.Panel.exe**, approve the Windows administrator prompt and check the settings you carried over.
+
+
+
+**NEB compatibility:** this package does not support combined Kepler+TESS jobs from NEB block 30,420. From that height, switch off both NEB-only and Pearl + NEB dual modes and use Pearl-only or another supported coin until a compatible build is available.
 
 ## Mine one coin or assign GPUs to separate coins
 
@@ -16,13 +20,13 @@ Quartz Miner provides a Windows panel for Pearl V3 (PRL), Parano1d (NOID), Quant
 3. Select the GPU and choose **Start**. Check the connection, work receipt and accepted shares in the log. Choose **Stop** to end the session.
 4. For different coins on different GPUs, turn on **Multicoin**. Apply a destination for each coin, assign GPUs to its group, and check the groups to start or stop.
 
-The NEB runtime targets NVIDIA SM89. The built-in catalog lists the available servers and mining modes for each selectable operator. A manual endpoint must use a supported Stratum dialect. NEB alternates Kepler and TESS work. Expect distinct rate ranges for those jobs.
+The NEB runtime in this build targets NVIDIA SM89 and supports the 2Miners-style protocol, neb-pool/1 and PearlHash v2. Select a provider, mining mode and regional server, or enter a compatible manual endpoint. NEB alternates Kepler and TESS work. Expect distinct rate ranges for those jobs.
 
 ## Dual mining on one GPU
 
 1. Stop any running session. In **GPU / Overclock**, select one compatible SM89 GPU in the mining selection and leave **Multicoin** off in **Pools & destinations**.
 2. Open **Pools & destinations** and choose **Dual · Pearl V3 + NEB/TESS…** from the coin list.
-3. In the **Pearl** column, pick a supported Pearl pool, its server and mode. Enter your Pearl wallet or mining identity. In the **NEB** column, choose the NEB pool, server and supported mining mode and enter your NEB wallet. The two identities are saved separately.
+3. In the **Pearl** column, pick a supported Pearl pool, its server and mode. Enter your Pearl wallet or mining identity. In the **NEB** column, choose a compatible pool, mode and endpoint and enter your NEB wallet. The two identities are saved separately.
 4. Choose **Save both destinations** to keep the setup for later, or **Start dual** to save and launch it.
 5. The Dashboard shows Pearl in TH/s and NEB/TESS in MH/s. The active badge and caption follow reported work. Pearl works when TESS work is unavailable, including Kepler blocks. Quartz directly verifies NEB candidates before submission. Watch the separate NEB/TESS share counts next to the Pearl session counters.
 6. Use **Stop** in the Dashboard or **GPU / Overclock** to end both workers. Wait for the stop and restoration message before changing GPU settings or starting again.
@@ -66,11 +70,11 @@ Start-Process .\Quartz-Miner.Panel.exe -Verb RunAs -ArgumentList '--start-saved-
 
 This command explicitly applies the saved core and voltage. In this launch mode, an empty VRAM value requests the default memory clock policy.
 
-See [Release notes](RELEASE-NOTES.md) for what changed and [RTX 4070 Ti measurements](RTX-4070-Ti.md) for measured examples. Quartz displays its fixed 1% developer fee in the panel.
+See [Release notes](RELEASE-NOTES.md) for what changed and [RTX 4070 Ti measurements](rtx-4070-ti.md) for measured examples. Quartz displays its fixed 1% developer fee in the panel.
 
 ## Dashboard readings
 
-The estimated gross income table includes NEB. Quartz uses the averaged address rate reported by 2Miners or Rabid Pool, the NEB network rate and block reward, and the selected EUR or USD price. This avoids applying an instantaneous TESS speed to all day. A missing pool reading leaves the estimate blank.
+The estimated gross income table includes NEB. Quartz uses the averaged address rate reported by 2Miners, the NEB network rate and block reward, and the selected EUR or USD price. This avoids applying an instantaneous TESS speed to all day. A missing pool reading leaves the estimate blank.
 
 In dual mode, the sidebar reports how many of the two user pool sessions are connected and lists each server independently. The total wallet panel shows Pearl and NEB in separate blocks. For NEB the sidebar and wallet panel identify the balance as a 2Miners pool balance, with confirmed unpaid and maturing amounts.
 
@@ -78,14 +82,8 @@ The top dashboard cards show local, peak and average hashrate for both legs in d
 
 The dual pool hashrate card shows each pool's total. The Performance chart's effective pool series shows the selected address. The GPU table reports VRAM temperature separately when NVIDIA exposes that sensor. An em dash means the memory sensor is unavailable.
 
-## Built-in pools by coin
 
-| Coin | Selectable pools |
-| --- | --- |
-| Pearl V3 (PRL) | LuckyPool, 2Miners, HeroMiners, Kryptex, PearlHash, PearlFortune, Peryn.ai |
-| Quantus (QTC) | HeroMiners, Kryptex, 2Miners, Suprnova, Qelvpool, InnovLab, LuckyPool |
-| Parano1d (NOID) | RPlant, Suprnova, InnovLab, TazMining, LuckyPool |
-| Neural Engine Byte (NEB) | 2Miners, AethelBlock, BaikalMine, Cryo Pool, FoglePool, HimPool, InnovLab, ION Pool, KoboldPool, LuckyPool, PearlHash, Rabid Pool, Rellik Pool (beta), Suprnova, VeinPool |
+### Kepler update and Pearl V3 preset
 
-In dual mode, choose the pool, regional server, payout address and mining mode independently for each coin. For example, run PRL in Pool mode on HeroMiners and NEB in SOLO mode on Rabid Pool (neb.rabidmining.com:3471). Open Edit dual destinations to change the active setup. Pool and SOLO availability varies by provider.
-
+- The RTX 4070 Ti Kepler path uses the 512-thread kernel and faster model preparation. In a matched local ABBA the 512-thread kernel improved useful rate by 7.75% and efficiency by 11.60% against the 128-thread kernel with the same preparation. The TESS and dual scheduling paths retain their existing controls.
+- In Overclock, selecting the RTX 4070 Ti and Pearl loads an optional 2610 MHz core, 405 MHz memory and 900 mV recommendation. The local B24 replay delivered 147.72 TH/s at 134.56 W with test fans at 90%. No clock changes apply until the user applies the recommendation.
