@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://xxfalaxx.github.io/Quartz-Miner/">
   <meta property="og:title" content="Quartz-Miner — Pearl, NOID and Quantus GPU Mining">
   <meta property="og:description" content="Pearl V3, NOID and Quantus mining for Windows and NVIDIA CUDA. Download the latest release and check GPU compatibility.">
-  <meta property="og:image" content="https://xxfalaxx.github.io/Quartz-Miner/images/quartz-2.1-dual-dashboard.png">
+  <meta property="og:image" content="https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-dashboard.png">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     :root { color-scheme:dark; --bg:#091519; --panel:#101f25; --text:#effaf8; --muted:#a6c0c3; --edge:#294048; --mint:#84f6c7; font:16px/1.55 system-ui,sans-serif; }
@@ -60,7 +60,7 @@
     @media(max-width:850px) { .hero,.requirements { grid-template-columns:1fr; } .intro { max-width:55ch; } }
     @media(max-width:635px) { .wrap { width:calc(100% - 2rem); } .cards { grid-template-columns:1fr; } nav { padding-block:.75rem; } }
   </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quartz-Miner", "softwareVersion": "2.1", "operatingSystem": "Windows x64", "applicationCategory": "UtilitiesApplication", "url": "https://xxfalaxx.github.io/Quartz-Miner/", "screenshot": ["https://xxfalaxx.github.io/Quartz-Miner/images/quartz-2.1-dual-dashboard.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-overclock.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-rplant.png", "https://xxfalaxx.github.io/Quartz-Miner/titanium-herominers.png"], "featureList": ["Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency", "GPU and overclock controls for cards and model groups", "NOID mining destination on RPlant over TLS", "Quantus mining destination on HeroMiners over TLS"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quartz-Miner", "softwareVersion": "2.2", "operatingSystem": "Windows x64", "applicationCategory": "UtilitiesApplication", "url": "https://xxfalaxx.github.io/Quartz-Miner/", "screenshot": ["https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-dashboard.png", "https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-gpu-oc.png", "https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-pools.png", "https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-multi-gpu.png"], "featureList": ["Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency", "GPU and overclock controls for cards and model groups", "Pools and destinations", "Dashboard with eight GPUs"]}</script>
 </head>
 <body>
   <header>
@@ -80,15 +80,15 @@
         <h1>Pearl, NOID and Quantus <span>on NVIDIA.</span></h1>
         <p class="intro">Mine Pearl V3, NOID or Quantus on Windows. Choose a regional server, follow accepted shares and tune each GPU in the Titanium panel.</p>
         <div class="actions">
-          <a class="button download" id="download" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.1/Quartz-Miner-v2.1-win-x64.zip">Download for Windows</a>
+          <a class="button download" id="download" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.2/Quartz-Miner-v2.2-win-x64.zip">Download for Windows</a>
           <a class="button" href="https://github.com/xxfalaxx/Quartz-Miner">View on GitHub</a>
         </div>
-        <p class="install"><span id="version">Quartz Miner 2.1</span> · Windows x64 · 1% developer fee<br>
-          <a id="checksum" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.1/SHA256SUMS.txt">Verify SHA-256</a> · <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/latest">Release notes</a></p>
+        <p class="install"><span id="version">Quartz Miner 2.2</span> · Windows x64 · 1% developer fee<br>
+          <a id="checksum" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.2/SHA256SUMS.txt">Verify SHA-256</a> · <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.2">Release notes</a></p>
       </div>
       <figure>
-        <figcaption class="frame">Titanium 2.1 dual Dashboard · simulated readings</figcaption>
-        <img src="images/quartz-2.1-dual-dashboard.png" alt="Titanium 2.1 dual dashboard with simulated Pearl and NEB data">
+        <figcaption class="frame">Legacy Dual dashboard · demonstration data</figcaption>
+        <img src="quartz-2.2-dashboard.png" alt="Quartz 2.2 dashboard with local and pool hashrate">
       </figure>
     </div>
     <section id="features" aria-labelledby="features-title">
@@ -117,40 +117,19 @@
           <figcaption class="frame">Pearl PPS+ share earnings · simulated data</figcaption>
         </figure>
       </div>
-      <p class="install"><a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.1">Release notes and verification</a> · <a href="rtx-4070-ti.md">RTX 4070 Ti measurements</a></p>
+      <p class="install"><a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.2">Release notes and verification</a> · <a href="rtx-4070-ti.md">RTX 4070 Ti measurements</a></p>
     </section>
-<section id="dual"><h2>Legacy Pearl + NEB/TESS</h2><p>The following preview shows the legacy Dual interface. This release does not support Dual on the upgraded NEB network.</p><p><a href="https://github.com/xxfalaxx/Quartz-Miner/blob/main/USER-MANUAL.md">Read the setup guide</a></p></section><figure class="wide-preview"><img loading="lazy" src="images/quartz-2.1-dual-setup.png" alt="Dual setup with separate Pearl and NEB destinations with demo identities"><figcaption class="frame">Dual pool setup · empty wallet fields</figcaption></figure><section id="destinations"><h2>Pool destinations and GPU controls</h2><p>Select a separate receiving address and regional server for each coin. Screenshots show a clean, offline session.</p><div class="cards"><figure><a href="titanium-overclock.png"><img loading="lazy" src="titanium-overclock.png" alt="GPU and overclock controls for cards and model groups"></a><figcaption>GPU and overclock controls for cards and model groups</figcaption></figure><figure><a href="titanium-rplant.png"><img loading="lazy" src="titanium-rplant.png" alt="NOID mining destination on RPlant over TLS"></a><figcaption>NOID mining destination on RPlant over TLS</figcaption></figure><figure><a href="titanium-herominers.png"><img loading="lazy" src="titanium-herominers.png" alt="Quantus mining destination on HeroMiners over TLS"></a><figcaption>Quantus mining destination on HeroMiners over TLS</figcaption></figure></div></section>
+<section id="dual"><h2>Legacy Pearl + NEB/TESS</h2><p>The following preview shows the legacy Dual interface. This release does not support Dual on the upgraded NEB network.</p><p><a href="https://github.com/xxfalaxx/Quartz-Miner/blob/main/USER-MANUAL.md">Read the setup guide</a></p></section><figure class="wide-preview"><img loading="lazy" src="images/quartz-2.1-dual-setup.png" alt="Dual setup with separate Pearl and NEB destinations with demo identities"><figcaption class="frame">Dual pool setup · empty wallet fields</figcaption></figure><section id="destinations"><h2>Pool destinations and GPU controls</h2><p>Select a separate receiving address and regional server for each coin. Screenshots show a clean, offline session.</p><div class="cards"><figure><a href="quartz-2.2-gpu-oc.png"><img loading="lazy" src="quartz-2.2-gpu-oc.png" alt="GPU and overclock controls for cards and model groups"></a><figcaption>GPU and overclock controls for cards and model groups</figcaption></figure><figure><a href="quartz-2.2-pools.png"><img loading="lazy" src="quartz-2.2-pools.png" alt="Pools and destinations"></a><figcaption>Pools and destinations</figcaption></figure><figure><a href="quartz-2.2-multi-gpu.png"><img loading="lazy" src="quartz-2.2-multi-gpu.png" alt="Dashboard with eight GPUs"></a><figcaption>Dashboard with eight GPUs</figcaption></figure></div></section>
     <section id="supported-pools"><h2>Built-in pools by coin</h2><dl><dt><strong>Pearl V3 (PRL)</strong></dt><dd>LuckyPool, 2Miners, HeroMiners, Kryptex, PearlHash, PearlFortune, Peryn.ai.</dd><dt><strong>Quantus (QTC)</strong></dt><dd>HeroMiners, Kryptex, 2Miners, Suprnova, Qelvpool, InnovLab, LuckyPool.</dd><dt><strong>Parano1d (NOID)</strong></dt><dd>RPlant, Suprnova, InnovLab, TazMining, LuckyPool, HeroMiners.</dd><dt><strong>Neural Engine Byte (NEB, legacy only)</strong></dt><dd>2Miners, AethelBlock, BaikalMine, Cryo Pool, FoglePool, HeroMiners, HimPool, InnovLab, ION Pool, KoboldPool, LuckyPool, PearlHash, Rabid Pool, Rellik Pool (beta), Suprnova, VeinPool.</dd></dl><p>Pool and Solo availability varies by provider. The listed NEB destinations are historical and do not imply compatibility with current jobs.</p></section>
     <section class="requirements" id="compatibility" aria-labelledby="compatibility-title">
       <div><h2 id="compatibility-title">GPU compatibility</h2><p class="intro">Requires Windows x64 and a compatible NVIDIA driver. The ZIP bundles the application runtimes.</p><a href="https://github.com/xxfalaxx/Quartz-Miner#nvidia-gpu-compatibility">Full compatibility and setup</a></div>
       <dl>
-        <dt>Tested on hardware</dt><dd>RTX 4070 Ti is the reference device for NEB and dual. See the release notes for exact hardware test scope.</dd>
+        <dt>Tested on hardware</dt><dd>The RTX 4070 Ti is the reference card. See the release notes for the scope of validation.</dd>
         <dt>Compatibility mode</dt><dd>Eligible RTX 30, RTX 50, Hopper and Blackwell cards. Physical qualification is pending. Eligible Ada GPUs retain B24 in mixed rigs.</dd>
         <dt>Pearl V4 / FP8</dt><dd>Pearl V3 is the public pool route. V4/FP8 remains in local development.</dd>
       </dl>
     </section>
-    <footer><span>Quartz-Miner</span><div class="links"><a href="https://github.com/xxfalaxx/Quartz-Miner/issues/new/choose">Report a bug</a><a href="https://github.com/xxfalaxx/Quartz-Miner/discussions/1">Share test results</a></div></footer>
+    <footer><span>Quartz-Miner</span><div class="links"><a href="https://github.com/xxfalaxx/Quartz-Miner/issues/new/choose">Report a bug</a><a href="https://github.com/xxfalaxx/Quartz-Miner/discussions/1">Historical testing discussion</a></div></footer>
   </main>
-  <script>
-    (async () => {
-      const root = "https://github.com/xxfalaxx/Quartz-Miner/releases/download/";
-      try {
-        const response = await fetch("https://api.github.com/repos/xxfalaxx/Quartz-Miner/releases/latest", { headers: { Accept: "application/vnd.github+json" } });
-        if (!response.ok) return;
-        const release = await response.json();
-        const tag = release.tag_name;
-        if (typeof tag !== "string" || !/^v\d+\.\d+(?:\.\d+)?$/.test(tag) || !Array.isArray(release.assets)) return;
-        const assets = release.assets.map(asset => asset.name);
-        const prefix = "Quartz-Miner-" + tag + "-win-x64";
-        const archive = ["Quartz-Miner-" + tag.slice(1) + "-Windows-x64.zip", prefix + "-FIX.zip", prefix + ".zip"].find(name => assets.includes(name));
-        if (!archive || !assets.includes("SHA256SUMS.txt")) return;
-        document.querySelector("#download").href = root + tag + "/" + archive;
-        document.querySelector("#checksum").href = root + tag + "/SHA256SUMS.txt";
-        document.querySelector("#version").textContent = typeof release.name === "string" && release.name.trim() ? release.name : tag;
-      } catch {
-        // The published fallback links are available when the API is unreachable.
-      }
-    })();
-  </script>
 </body>
 </html>

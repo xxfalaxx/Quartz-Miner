@@ -1,41 +1,34 @@
-# Quartz Miner 2.1
+# Quartz Miner 2.2
 
 <img src="images/logo.png" alt="Quartz-Miner logo" width="30%">
 
 Quartz Miner is a Windows x64 NVIDIA CUDA miner for **Pearl V3 (PRL)**, **Parano1d (NOID)** and **Quantus (QTC)**. The Titanium panel supports separate GPU groups. Legacy Neural Engine Byte (NEB) and Dual controls remain in the interface but are not compatible with current NEB jobs. The fixed developer fee is 1% of connected mining time.
 
-**[Download the Windows x64 ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.1/Quartz-Miner-v2.1-win-x64.zip)** · [SHA-256](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.1/SHA256SUMS.txt) · [Release notes](https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.1) · [User manual](USER-MANUAL.md)
+**[Download the Windows x64 ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.2/Quartz-Miner-v2.2-win-x64.zip)** · [SHA-256](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.2/SHA256SUMS.txt) · [Release notes](https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.2) · [User manual](USER-MANUAL.md)
 
-## What's new in 2.1
+## What's new in 2.2
 
-- **Parano1d on HeroMiners:** Pool and Solo on port 1115, with TCP or TLS. In a live HeroMiners session the operator reported that NOID continued mining after a block change. HeroMiners wallet statistics show effective hashrate for the selected mode and pool balances when reported.
-- **Transport and backup:** filter servers by TCP, TLS or both on compatible destinations. The backup selector opens below the primary server on supported destinations. NOID backup stays in the same pool, mode and transport, and the Mining view shows standby or active backup.
-- **Accepted-share RTT:** on supported paths, the log reports the time from share submission to its matching Stratum acknowledgment. This is separate from network ping and GPU time.
+- **Responsive dashboard:** layouts for one GPU and multiple GPU groups, with pool and local hashrate shown separately.
+- **Manual GPU controls:** core and VRAM sliders, stock memory selection and saved OC profiles. Select the cards, then click Apply. The Autotuning page has been removed.
+- **Upgrade and recovery:** import profiles and destinations, restore the selected next-start route and clear the active backup indicator on Stop.
+- **Pool readings:** supported pool averages turn green above the local rate of the same coin. An accepted Solo block triggers a gold highlight and a sound.
+- **Updates:** the Public edition checks GitHub periodically and offers a manual check.
 
-- **Hashrate charts:** solid lines for the miner's local rate, dashed lines for the pool's effective wallet rate, and dots for accepted shares. In Dual, Pearl and NEB/TESS have separate charts.
-- **Pool dashboards:** NOID on RPlant distinguishes Pool and SOLO wallet rates. Where a pool does not provide a wallet rate, Quartz leaves it unavailable instead of substituting the pool total.
-- **GPU controls:** create and name OC profiles without the old five-profile limit. VRAM temperatures are green below 85 °C, yellow from 85 to 95 °C inclusive, and red above 95 °C. These colors do not change the thermal cutoff.
-- **Mining engines are unchanged.** This release makes no hashrate or efficiency improvement claim.
+Pearl V3, NOID and Quantus retain their current kernels. Current NEB combined jobs and current Pearl + NEB Dual remain in testing.
 
-> **NEB network upgrade:** Quartz 2.1 does not support combined Kepler+TESS jobs from NEB block **30,420**. From that height, use Pearl-only or another supported coin instead of NEB-only or Pearl + NEB Dual until a compatible build is available. The listed HeroMiners NEB endpoints (port 1120, TCP/TLS, Pool/Solo) do not change this limit.
+## Quartz 2.2 screenshots
 
-## Quartz 2.1 screenshots
+Demonstration data rendered by the Windows panel.
 
-The screenshots below use demonstration data, not live wallets or benchmarks.
+![Quartz 2.2 dashboard with one GPU](quartz-2.2-dashboard.png)
 
-![Quartz 2.1 Dual dashboard showing the two local and effective pool hashrate charts](images/quartz-2.1-dual-dashboard.png)
-
-| First-time setup | GPU and OC profiles |
-| --- | --- |
-| [![First-time setup wizard and pool configuration](images/quartz-2.1-first-setup.png)](images/quartz-2.1-first-setup.png) | [![GPU settings, saved OC profiles and thermal controls](images/quartz-2.1-gpu-oc.png)](images/quartz-2.1-gpu-oc.png) |
-
-| Dual setup editor | Applied Dual destinations |
-| --- | --- |
-| [![Separate pool, server and wallet fields for Pearl and NEB](images/quartz-2.1-dual-setup.png)](images/quartz-2.1-dual-setup.png) | [![Saved Pearl and NEB destinations shown separately](images/quartz-2.1-dual-destinations.png)](images/quartz-2.1-dual-destinations.png) |
+| Eight GPU groups | GPU and OC profiles | Pools and destinations |
+| --- | --- | --- |
+| [![Eight-GPU dashboard](quartz-2.2-multi-gpu.png)](quartz-2.2-multi-gpu.png) | [![Manual GPU controls](quartz-2.2-gpu-oc.png)](quartz-2.2-gpu-oc.png) | [![Pool configuration](quartz-2.2-pools.png)](quartz-2.2-pools.png) |
 
 ## Historical: Pearl + NEB/TESS setup
 
-> These instructions are retained as a reference for the legacy NEB job format. Do not start NEB-only or Pearl + NEB Dual on the upgraded NEB network with v2.1.
+> These instructions are retained as a reference for the legacy NEB job format. Do not start NEB-only or Pearl + NEB Dual on the upgraded NEB network with v2.2.
 
 1. In **Pools & destinations**, select **Dual · Pearl V3 + NEB/TESS…** and select one supported SM89 GPU. Leave separate Multicoin groups off for this mode.
 2. Enter your Pearl wallet or supported pool identity and your NEB wallet. Select a separate server for each coin. Each coin can use a different pool operator and mining mode.
@@ -82,7 +75,7 @@ Stop mining and close the previous version. Extract 2.1 into a separate folder. 
 
 - **Pearl V3** uses B24 on eligible Ada cards. Existing native compatibility routes for eligible RTX 30, RTX 50, Hopper and Blackwell cards remain available. Pearl V4/FP8 is a local development path.
 - **NOID and Quantus** keep their existing launch routes. Pool or Solo can be selected where a provider supports it.
-- **NEB and Dual** hardware figures describe legacy or experimental testing, not current mainnet compatibility in v2.1. [RTX 4070 Ti measurements and conditions](rtx-4070-ti.md).
+- **NEB and Dual** hardware figures describe legacy or experimental testing, not current mainnet compatibility in v2.2. [RTX 4070 Ti measurements and conditions](rtx-4070-ti.md).
 - **GPU controls and telemetry** depend on the card and driver. The automatic fan target is configurable, and the core safety cutoff is above 80 °C. SmartTune remains in the Autotuning tab.
 
-[Project website](https://xxfalaxx.github.io/Quartz-Miner/) · [Netlify mirror (2.0)](https://pearl-noid-quantus-miner.netlify.app/) · [Report an issue](https://github.com/xxfalaxx/Quartz-Miner/issues/new/choose)
+[Project website](https://xxfalaxx.github.io/Quartz-Miner/) · [Netlify mirror](https://pearl-noid-quantus-miner.netlify.app/) · [Report an issue](https://github.com/xxfalaxx/Quartz-Miner/issues/new/choose)
