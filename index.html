@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://xxfalaxx.github.io/Quartz-Miner/">
   <meta property="og:title" content="Quartz-Miner — Pearl, NOID and Quantus GPU Mining">
   <meta property="og:description" content="Pearl V3, NOID and Quantus mining for Windows and NVIDIA CUDA. Download the latest release and check GPU compatibility.">
-  <meta property="og:image" content="https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-dashboard.png">
+  <meta property="og:image" content="https://xxfalaxx.github.io/Quartz-Miner/quartz-2.3.1-dashboard.png">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     :root { color-scheme:dark; --bg:#091519; --panel:#101f25; --text:#effaf8; --muted:#a6c0c3; --edge:#294048; --mint:#84f6c7; font:16px/1.55 system-ui,sans-serif; }
@@ -60,7 +60,7 @@
     @media(max-width:850px) { .hero,.requirements { grid-template-columns:1fr; } .intro { max-width:55ch; } }
     @media(max-width:635px) { .wrap { width:calc(100% - 2rem); } .cards { grid-template-columns:1fr; } nav { padding-block:.75rem; } }
   </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quartz-Miner", "softwareVersion": "2.2", "operatingSystem": "Windows x64", "applicationCategory": "UtilitiesApplication", "url": "https://xxfalaxx.github.io/Quartz-Miner/", "screenshot": ["https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-dashboard.png", "https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-gpu-oc.png", "https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-pools.png", "https://xxfalaxx.github.io/Quartz-Miner/quartz-2.2-multi-gpu.png"], "featureList": ["Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency", "GPU and overclock controls for cards and model groups", "Pools and destinations", "Dashboard with eight GPUs"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Quartz-Miner", "softwareVersion": "2.3.1", "operatingSystem": "Windows x64", "applicationCategory": "UtilitiesApplication", "url": "https://xxfalaxx.github.io/Quartz-Miner/", "screenshot": ["https://xxfalaxx.github.io/Quartz-Miner/quartz-2.3.1-dashboard.png", "https://xxfalaxx.github.io/Quartz-Miner/quartz-2.3.1-gpu-oc.png"], "featureList": ["Titanium dashboard with Pearl V3, NOID and Quantus, per-GPU hashrate and efficiency", "GPU and overclock controls for cards and model groups", "Pools and destinations", "Dashboard with eight GPUs"]}</script>
 </head>
 <body>
   <header>
@@ -80,15 +80,15 @@
         <h1>Pearl, NOID and Quantus <span>on NVIDIA.</span></h1>
         <p class="intro">Mine Pearl V3, NOID or Quantus on Windows. Choose a regional server, follow accepted shares and tune each GPU in the Titanium panel.</p>
         <div class="actions">
-          <a class="button download" id="download" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.2/Quartz-Miner-v2.2-win-x64.zip">Download for Windows</a>
+          <a class="button download" id="download" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.3.1/Quartz-Miner-v2.3.1-win-x64.zip">Download for Windows</a>
           <a class="button" href="https://github.com/xxfalaxx/Quartz-Miner">View on GitHub</a>
         </div>
-        <p class="install"><span id="version">Quartz Miner 2.2</span> · Windows x64 · 1% developer fee<br>
-          <a id="checksum" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.2/SHA256SUMS.txt">Verify SHA-256</a> · <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.2">Release notes</a></p>
+        <p class="install"><span id="version">Quartz Miner 2.3.1</span> · Windows x64 · 1% developer fee<br>
+          <a id="checksum" href="https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.3.1/SHA256SUMS.txt">Verify SHA-256</a> · <a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.3.1">Release notes</a></p>
       </div>
       <figure>
-        <figcaption class="frame">Legacy Dual dashboard · demonstration data</figcaption>
-        <img src="quartz-2.2-dashboard.png" alt="Quartz 2.2 dashboard with local and pool hashrate">
+        <figcaption class="frame">Quartz 2.3.1 dashboard · demonstration data</figcaption>
+        <img src="quartz-2.3.1-dashboard.png" alt="Quartz 2.3.1 dashboard with local and pool hashrate">
       </figure>
     </div>
     <section id="features" aria-labelledby="features-title">
@@ -101,12 +101,12 @@
     </section>
     <section id="updates" aria-labelledby="updates-title">
       <h2 id="updates-title">What's new</h2>
-      <p class="intro">Version 2.1 adds HeroMiners for Parano1d (NOID), with Pool or Solo over TCP or TLS. The operator reported that NOID continued mining after a block change on HeroMiners.</p><div class="cards">
+      <p class="intro">Open Pearl-R63.cmd to try earlier proof preparation with one compatible GPU on HeroMiners SOLO. On an RTX 4070 Ti the first local submission after a job change took 113.39 ms instead of 122.05 ms in a simulated session.</p><div class="cards">
         <article class="card"><h3>TCP / TLS and backup</h3><p>Filter servers where both transports are available. See the standby or active backup in Mining.</p></article>
         <article class="card"><h3>NOID pool statistics</h3><p>HeroMiners effective hashrate follows the selected mode. Confirmed and pending balances appear when reported by the pool.</p></article>
         <article class="card"><h3>Share RTT</h3><p>Accepted shares show the time from submission to pool acknowledgment on supported paths, separately from ping.</p></article>
       </div>
-      <p class="install"><strong>NEB compatibility: this build cannot mine combined Kepler+TESS jobs from NEB block 30,420. Use Pearl-only or another supported coin. NEB-only and Pearl + NEB Dual are not supported on current NEB jobs in this download. The HeroMiners NEB endpoint (1120, TCP/TLS, Pool/Solo) is listed, but that does not make the legacy engine compatible.</strong></p><p><a href="images/quartz-2.1-gpu-oc.png">View GPU and OC profiles</a></p>
+      <p class="install"><strong>The experimental Pearl V4 gateway is excluded. Install in a new folder. NEB and Dual remain experimental. The last NOID HeroMiners SOLO trial stopped on a nonce compatibility check. Verify accepted shares with your provider.</strong></p><p><a href="quartz-2.3.1-gpu-oc.png">View GPU and OC profiles</a></p>
       <div class="cards">
         <figure class="wide-preview">
           <img loading="lazy" src="titanium-active-coin.png" alt="Quantus card highlighted with the Mining badge">
@@ -117,10 +117,10 @@
           <figcaption class="frame">Pearl PPS+ share earnings · simulated data</figcaption>
         </figure>
       </div>
-      <p class="install"><a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.2">Release notes and verification</a> · <a href="rtx-4070-ti.md">RTX 4070 Ti measurements</a></p>
+      <p class="install"><a href="https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.3.1">Release notes and verification</a> · <a href="rtx-4070-ti.md">RTX 4070 Ti measurements</a></p>
     </section>
-<section id="dual"><h2>Legacy Pearl + NEB/TESS</h2><p>The following preview shows the legacy Dual interface. This release does not support Dual on the upgraded NEB network.</p><p><a href="https://github.com/xxfalaxx/Quartz-Miner/blob/main/USER-MANUAL.md">Read the setup guide</a></p></section><figure class="wide-preview"><img loading="lazy" src="images/quartz-2.1-dual-setup.png" alt="Dual setup with separate Pearl and NEB destinations with demo identities"><figcaption class="frame">Dual pool setup · empty wallet fields</figcaption></figure><section id="destinations"><h2>Pool destinations and GPU controls</h2><p>Select a separate receiving address and regional server for each coin. Screenshots show a clean, offline session.</p><div class="cards"><figure><a href="quartz-2.2-gpu-oc.png"><img loading="lazy" src="quartz-2.2-gpu-oc.png" alt="GPU and overclock controls for cards and model groups"></a><figcaption>GPU and overclock controls for cards and model groups</figcaption></figure><figure><a href="quartz-2.2-pools.png"><img loading="lazy" src="quartz-2.2-pools.png" alt="Pools and destinations"></a><figcaption>Pools and destinations</figcaption></figure><figure><a href="quartz-2.2-multi-gpu.png"><img loading="lazy" src="quartz-2.2-multi-gpu.png" alt="Dashboard with eight GPUs"></a><figcaption>Dashboard with eight GPUs</figcaption></figure></div></section>
-    <section id="supported-pools"><h2>Built-in pools by coin</h2><dl><dt><strong>Pearl V3 (PRL)</strong></dt><dd>LuckyPool, 2Miners, HeroMiners, Kryptex, PearlHash, PearlFortune, Peryn.ai.</dd><dt><strong>Quantus (QTC)</strong></dt><dd>HeroMiners, Kryptex, 2Miners, Suprnova, Qelvpool, InnovLab, LuckyPool.</dd><dt><strong>Parano1d (NOID)</strong></dt><dd>RPlant, Suprnova, InnovLab, TazMining, LuckyPool, HeroMiners.</dd><dt><strong>Neural Engine Byte (NEB, legacy only)</strong></dt><dd>2Miners, AethelBlock, BaikalMine, Cryo Pool, FoglePool, HeroMiners, HimPool, InnovLab, ION Pool, KoboldPool, LuckyPool, PearlHash, Rabid Pool, Rellik Pool (beta), Suprnova, VeinPool.</dd></dl><p>Pool and Solo availability varies by provider. The listed NEB destinations are historical and do not imply compatibility with current jobs.</p></section>
+<section id="dual"><h2>Pearl + NEB · experimental</h2><p>The two-slot NEB supervisor includes Warp8 and a Warp2 fallback. Keep memory at factory settings and check accepted shares for each coin separately.</p><p><a href="https://github.com/xxfalaxx/Quartz-Miner/blob/main/USER-MANUAL.md">Read the setup guide</a></p></section><section id="destinations"><h2>Pool destinations and GPU controls</h2><p>Select a separate receiving address and regional server for each coin. Screenshots show demonstration data.</p><div class="cards"><figure><a href="quartz-2.3.1-gpu-oc.png"><img loading="lazy" src="quartz-2.3.1-gpu-oc.png" alt="GPU and overclock controls for cards and model groups"></a><figcaption>GPU and overclock controls for cards and model groups</figcaption></figure></div></section>
+    <section id="supported-pools"><h2>Built-in pools by coin</h2><dl><dt><strong>Pearl V3 (PRL)</strong></dt><dd>LuckyPool, 2Miners, HeroMiners, Kryptex, PearlHash, PearlFortune, Peryn.ai.</dd><dt><strong>Quantus (QTC)</strong></dt><dd>HeroMiners, Kryptex, 2Miners, Suprnova, Qelvpool, InnovLab, LuckyPool.</dd><dt><strong>Parano1d (NOID)</strong></dt><dd>RPlant, Suprnova, InnovLab, TazMining, LuckyPool, HeroMiners.</dd><dt><strong>Neural Engine Byte (NEB, experimental)</strong></dt><dd>2Miners, AethelBlock, BaikalMine, Cryo Pool, FoglePool, HeroMiners, HimPool, InnovLab, ION Pool, KoboldPool, LuckyPool, PearlHash, Rabid Pool, Rellik Pool (beta), Suprnova, VeinPool.</dd></dl><p>Pool and Solo availability varies by provider. Check NEB support with your chosen pool.</p></section>
     <section class="requirements" id="compatibility" aria-labelledby="compatibility-title">
       <div><h2 id="compatibility-title">GPU compatibility</h2><p class="intro">Requires Windows x64 and a compatible NVIDIA driver. The ZIP bundles the application runtimes.</p><a href="https://github.com/xxfalaxx/Quartz-Miner#nvidia-gpu-compatibility">Full compatibility and setup</a></div>
       <dl>
@@ -133,3 +133,4 @@
   </main>
 </body>
 </html>
+

@@ -1,81 +1,48 @@
-# Quartz Miner 2.2
+# Quartz Miner 2.3.1
 
-<img src="images/logo.png" alt="Quartz-Miner logo" width="30%">
+Windows x64 · NVIDIA CUDA · Public edition · **1% developer fee**
 
-Quartz Miner is a Windows x64 NVIDIA CUDA miner for **Pearl V3 (PRL)**, **Parano1d (NOID)** and **Quantus (QTC)**. The Titanium panel supports separate GPU groups. Legacy Neural Engine Byte (NEB) and Dual controls remain in the interface but are not compatible with current NEB jobs. The fixed developer fee is 1% of connected mining time.
+[Download the Windows ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.3.1/Quartz-Miner-v2.3.1-win-x64.zip) · [SHA-256](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.3.1/SHA256SUMS.txt) · [Release notes](RELEASE-NOTES.md) · [User manual](https://github.com/xxfalaxx/Quartz-Miner/blob/main/USER-MANUAL.md)
 
-**[Download the Windows x64 ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.2/Quartz-Miner-v2.2-win-x64.zip)** · [SHA-256](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.2/SHA256SUMS.txt) · [Release notes](https://github.com/xxfalaxx/Quartz-Miner/releases/tag/v2.2) · [User manual](USER-MANUAL.md)
+Quartz groups cards by model or by individual GPU. The panel shows local rates, pool readings and accepted shares separately. Select the destination, confirm the wallet and check which cards are selected before starting.
 
-## What's new in 2.2
+![Quartz 2.3.1 dashboard with demonstration data](quartz-2.3.1-dashboard.png)
 
-- **Responsive dashboard:** layouts for one GPU and multiple GPU groups, with pool and local hashrate shown separately.
-- **Manual GPU controls:** core and VRAM sliders, stock memory selection and saved OC profiles. Select the cards, then click Apply. The Autotuning page has been removed.
-- **Upgrade and recovery:** import profiles and destinations, restore the selected next-start route and clear the active backup indicator on Stop.
-- **Pool readings:** supported pool averages turn green above the local rate of the same coin. An accepted Solo block triggers a gold highlight and a sound.
-- **Updates:** the Public edition checks GitHub periodically and offers a manual check.
+## What changed
 
-Pearl V3, NOID and Quantus retain their current kernels. Current NEB combined jobs and current Pearl + NEB Dual remain in testing.
+- **Pearl V3** keeps B24 with 12 matrices. Launch `Pearl-R63.cmd` to try preparing proof trees while the GPU searches on one compatible GPU in HeroMiners SOLO. The standard panel starts with the conservative settings. Both start with one pending submission.
+- **GPU controls** include selection by model and individual card, live adjustments, separate memory and fan resets, and a full factory reset. Check the log for driver or permission errors and verify the resulting clocks under load.
+- **NEB** includes the two-slot supervisor, Warp8 and the Warp2 fallback. Keep memory at factory settings for NEB and Dual.
 
-## Quartz 2.2 screenshots
+### First submission after a job change
 
-Demonstration data rendered by the Windows panel.
+On one RTX 4070 Ti, the median time from a simulated job announcement to the first completed local submission fell from **122.05 to 113.39 ms**. Search throughput was essentially unchanged at **149.13 and 149.17 TH/s**. The test used the same B24 kernel and a low synthetic target. See [test details and limitations](RELEASE-NOTES.md). Pool latency, earnings and block probability remain unmeasured for R63.
 
-![Quartz 2.2 dashboard with one GPU](quartz-2.2-dashboard.png)
+## NVIDIA GPU compatibility
 
-| Eight GPU groups | GPU and OC profiles | Pools and destinations |
-| --- | --- | --- |
-| [![Eight-GPU dashboard](quartz-2.2-multi-gpu.png)](quartz-2.2-multi-gpu.png) | [![Manual GPU controls](quartz-2.2-gpu-oc.png)](quartz-2.2-gpu-oc.png) | [![Pool configuration](quartz-2.2-pools.png)](quartz-2.2-pools.png) |
+Windows x64 and a compatible NVIDIA driver are required. The Windows runtime is bundled. Support varies by algorithm, card and driver. The R63 measurement applies to the RTX 4070 Ti only.
 
-## Historical: Pearl + NEB/TESS setup
-
-> These instructions are retained as a reference for the legacy NEB job format. Do not start NEB-only or Pearl + NEB Dual on the upgraded NEB network with v2.2.
-
-1. In **Pools & destinations**, select **Dual · Pearl V3 + NEB/TESS…** and select one supported SM89 GPU. Leave separate Multicoin groups off for this mode.
-2. Enter your Pearl wallet or supported pool identity and your NEB wallet. Select a separate server for each coin. Each coin can use a different pool operator and mining mode.
-3. Select **Apply destinations** to save both routes. Then select **Start** in Mining, or **Start dual** in Pools & destinations. The panel shows each coin's connection, shares and hashrate separately.
-4. Select **Stop** to end both workers.
-
-The two workers share one GPU. NEB works on TESS jobs and Pearl uses the board during Kepler or when no eligible NEB work is available. The NEB dual efficiency reading uses its work and total sampled board energy over the same window, including standby. Rates in TH/s and MH/s describe different work and should be read independently.
-
-<details>
-<summary>Historical Quartz 2.0 screenshots from a live dual session</summary>
-
-These Quartz 2.0 screenshots were taken during a Pearl + NEB/TESS session on an RTX 4070 Ti. They show the earlier interface, not the current 2.1 layout.
-
-![Quartz Miner showing Pearl and NEB marked Mining](images/quartz-2.0-live-dual-coins.png)
-
-Both coins are enabled. When NEB is waiting for its next TESS job, its card retains the last active rate.
-
-![Dual destination editor with HeroMiners Pool selected for Pearl and Rabid Pool Solo selected for NEB](images/quartz-2.0-live-dual-pool-editor.png)
-
-In **Pools & destinations → Edit dual destinations**, choose a pool and a mode separately for each coin. This session uses HeroMiners in Pool mode for PRL and Rabid Pool in SOLO mode for NEB.
-
-![Connected pools with separate PRL and NEB difficulties and pings](images/quartz-2.0-live-dual-connections.png)
-
-Check the sidebar for both connections, each pool's assigned share difficulty and its current ping.
-
-</details>
-
-## Built-in pools by coin
-
-| Coin | Selectable pools |
+| Route | Status in this build |
 | --- | --- |
-| Pearl V3 (PRL) | LuckyPool, 2Miners, HeroMiners, Kryptex, PearlHash, PearlFortune, Peryn.ai |
-| Quantus (QTC) | HeroMiners, Kryptex, 2Miners, Suprnova, Qelvpool, InnovLab, LuckyPool |
-| Parano1d (NOID) | RPlant, Suprnova, InnovLab, TazMining, LuckyPool, HeroMiners |
-| Neural Engine Byte (NEB, legacy only) | 2Miners, AethelBlock, BaikalMine, Cryo Pool, FoglePool, HeroMiners, HimPool, InnovLab, ION Pool, KoboldPool, LuckyPool, PearlHash, Rabid Pool, Rellik Pool (beta), Suprnova, VeinPool |
+| Pearl V3 | B24 on eligible Ada GPUs. R63 preparation is optional. |
+| Quantus | Existing search kernel retained. |
+| Parano1d | Check your provider. HeroMiners SOLO failed the local nonce compatibility check in the last trial. |
+| NEB and Pearl + NEB Dual | Experimental. Verify accepted work for each coin separately. |
+| Pearl V4 FP8 | Excluded from this distribution. See the security note below. |
 
-Pool and Solo availability varies by provider. Legacy Dual let each coin use a separate pool, regional server and payout address; it is not supported on current NEB jobs.
+## Security note
 
-## Upgrade from an earlier version
+This distribution omits the experimental Pearl V4 gateway and its launch path. Microsoft Defender flagged the gateway in a pre-release build. Its classification remains under review. Use a fresh folder, keep antivirus protection enabled and do not restore quarantined files.
 
-Stop mining and close the previous version. Extract 2.1 into a separate folder. To keep your destinations, wallets and overclock profiles, copy only the **user-settings** folder alongside the new **Quartz-Miner.Panel.exe** before opening it. For clean settings, leave it empty. Launch the new panel and approve Windows administrator access.
+## Install or upgrade
 
-## Mining and validation
+1. Stop mining, check GPU restoration and close the previous version. Back up your settings.
+2. Compare the output of `Get-FileHash .\Quartz-Miner-v2.3.1-win-x64.zip -Algorithm SHA256` with the release checksum. Extract the entire archive into a fresh folder.
+3. To migrate your settings, copy only the previous `user-settings` folder next to `Quartz-Miner.Panel.exe` before launch. Skip this step for a clean setup.
+4. Open `Quartz-Miner.Panel.exe` or the optional R63 launcher. Review the wallet, pool, mode, GPU selection and clocks. Hardware controls may require administrator privileges. Avoid simultaneous clock controls from other applications.
 
-- **Pearl V3** uses B24 on eligible Ada cards. Existing native compatibility routes for eligible RTX 30, RTX 50, Hopper and Blackwell cards remain available. Pearl V4/FP8 is a local development path.
-- **NOID and Quantus** keep their existing launch routes. Pool or Solo can be selected where a provider supports it.
-- **NEB and Dual** hardware figures describe legacy or experimental testing, not current mainnet compatibility in v2.2. [RTX 4070 Ti measurements and conditions](rtx-4070-ti.md).
-- **GPU controls and telemetry** depend on the card and driver. The automatic fan target is configurable, and the core safety cutoff is above 80 °C. SmartTune remains in the Autotuning tab.
+The public edition budgets 1% of active mining time for developer work. Pool fees are separate. Individual sessions and share counts can differ from this long-run ratio.
 
-[Project website](https://xxfalaxx.github.io/Quartz-Miner/) · [Netlify mirror](https://pearl-noid-quantus-miner.netlify.app/) · [Report an issue](https://github.com/xxfalaxx/Quartz-Miner/issues/new/choose)
+![Quartz 2.3.1 GPU selection and overclock controls with demonstration data](quartz-2.3.1-gpu-oc.png)
+
+Both screenshots use demonstration data. [Project website](https://xxfalaxx.github.io/Quartz-Miner/) · [Report an issue](https://github.com/xxfalaxx/Quartz-Miner/issues)
