@@ -4,7 +4,15 @@ The public build includes a 1% developer fee. Download the ZIP and SHA256SUMS.tx
 
 ## Pearl V3
 
-B24 with 12 matrices remains the default. The optional `Pearl-R63.cmd` launcher enables proof tree preparation and phase logging for one compatible GPU on HeroMiners SOLO. Close Quartz and reopen the standard panel to return to the default. The number of in-flight submissions starts at one.
+Revision 2026121901 retains the B24 kernel and 12 matrices. Eligible single-GPU HeroMiners SOLO jobs prepare proof trees while searching. Set `QUARTZ_PRL_PREPARE_TREES=0` before opening the standard panel to disable this preparation. `Pearl-R63.cmd` enables preparation and detailed phase logging. Submissions start in serial mode.
+
+The dashboard reports target difficulty and effort with supported Pearl acknowledgments. It displays session log rows that fit the available space, marks reconnections, and can derive the missing HeroMiners mode from a matching worker total and the opposite mode for the same interval. Missing data remains unavailable. Download the Windows ZIP for installation. The separate JSON file lets the updater check the public revision and file hashes.
+
+### Reading the public Pearl chart
+
+A gold marker identifies the first local reading after a connected fee period. The default local line omits just that positive reading if it arrives within 60 seconds of returning to the main job. Enable **Include fee restarts** to plot it. The raw log and session averages keep those readings. Actual zeros, other restarts and pool rates are never filtered by this option.
+
+### Earlier local preparation test
 
 A local A/B test of the Pearl engine used one RTX 4070 Ti, a 2640 MHz target, 910 mV, 405 MHz memory and a 95% fan target. Both versions ran the same work in forward and reverse order. A simulated Stratum endpoint and a low target produced frequent solutions. All 77 distinct proof hashes matched across the tested configurations.
 
