@@ -1,55 +1,75 @@
-# Quartz Miner 2.3.1
+# Quartz Miner 2.3.2
 
-Windows x64 · NVIDIA CUDA · Public edition · **1% developer fee**
+Windows x64 · NVIDIA CUDA · Public edition · **1% developer fee (declared)**
 
-[Download the Windows ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.3.1/Quartz-Miner-v2.3.1-win-x64.zip) · [SHA-256](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.3.1/SHA256SUMS.txt) · [Release notes](RELEASE-NOTES.md) · [User manual](https://github.com/xxfalaxx/Quartz-Miner/blob/main/USER-MANUAL.md)
+[Download the Windows ZIP](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.3.2/Quartz-Miner-v2.3.2-win-x64.zip) · [SHA-256](https://github.com/xxfalaxx/Quartz-Miner/releases/download/v2.3.2/SHA256SUMS.txt) · [Release notes](RELEASE-NOTES.md) · [User manual](https://github.com/xxfalaxx/Quartz-Miner/blob/main/USER-MANUAL.md)
 
 Quartz groups cards by model or by individual GPU. The panel shows local rates, pool readings and accepted shares separately. Select the destination, confirm the wallet and check which cards are selected before starting.
 
-![Quartz 2.3.1 dashboard with demonstration data](quartz-2.3.1-dashboard.png)
+## What changed in 2.3.2
 
-## What changed in revision 2026121901
+### Improvements
 
-- **Pearl V3** retains B24 with 12 matrices. Proof tree preparation is enabled on eligible single-GPU HeroMiners SOLO jobs. `Pearl-R63.cmd` also enables phase logging. Submissions start in serial mode.
-- **Accepted shares** show the target difficulty and effort when reported by the host. Effort compares local work with the expected work at that target. It does not predict the next share.
-- **Session history** marks reconnects and keeps gaps between sessions. HeroMiners 6 h and 24 h rates use the selected mining mode and matching periods. A dash means that the data cannot be established.
-- **Updates** use `quartz-update-v1.json` to identify the public revision and SHA-256 checksums of the panel and ZIP. Download the ZIP to install Quartz. You do not need to copy the JSON file.
-- **GPU controls** include selection by model and individual card, live adjustments, separate memory and fan resets, and a full factory reset. Check the log for driver or permission errors and verify the resulting clocks under load.
-- **NEB** includes the two-slot supervisor, Warp8 and the Warp2 fallback. Keep memory at factory settings for NEB and Dual.
+- **New "Cristal" panel.** Side menu with a live card (session time, rate, shares and GPU telemetry), top bar with status and Start/Stop, and shortcuts (Ctrl+L GPU and overclock, Ctrl+M market, Ctrl+P OC profiles, Ctrl+R log).
+- **Pearl + NEB Dual in one process.** Both coins share one CUDA context by default. Pearl waits about 170 ms for its turn (it was above 500 ms in earlier builds) and the two coins together keep about 100% of their solo throughput.
+- **Adjustable Dual split.** *Pools and destinations → Pearl in the dual → NEB quota in the dual* sets how GPU time is divided: 3.0 by default, 2.5 or 2.0. Lower values give Pearl more time and NEB less. It applies from the next Dual start.
+- **Quantus** runs a new worker with a larger batch: 530 MH/s at 168 W on the test card, up from about 475 MH/s.
+- **NOID** uses the same worker with a wave-aligned batch: 93.4 MH/s on the test card, up from about 88.8 MH/s. HeroMiners now accepts its shares.
+- **NEB** uses a new cost-filter kernel.
 
-### Public Pearl V3 chart
+### Changes
 
-The public edition budgets 30 seconds of developer mining for 2,970 seconds of connected primary work. Unused credit carries across sessions. A restart can temporarily lower the first local rate because the worker prepares a new job. A gold marker identifies that return. By default the local line separates the first positive sample received within 60 seconds of the return. Select **Include fee restarts** (Spanish **Incluir retornos de comisión**) to see it in the line. An empty interval means there is no plotted measurement. Zeros, ordinary reconnects and later drops remain visible. The log, the session average and the effective wallet rate remain unchanged. The chart option has no effect on work allocation or fees.
+- **Pearl V4 (FP8)** appears as a **testnet-only, experimental** option next to Pearl V3. Pearl V3 stays the default and V4 needs a testnet wallet. This package ships no gateway or prover, so V4 is for testing only.
+- **Pearl V3** keeps the B24 kernel, unchanged.
+- The Security section and the Calculator are removed from the panel.
+- If the combined Dual host is missing, fails its file check or is not ready within 30 seconds, the panel logs the reason and falls back to two processes.
 
-### Earlier local test of preparation after a job change
+### Fixes
 
-On one RTX 4070 Ti, the median time from a simulated job announcement to the first completed local submission fell from **122.05 to 113.39 ms**. Search throughput was essentially unchanged at **149.13 and 149.17 TH/s**. The test used the same B24 kernel and a low synthetic target. See [test details and limitations](RELEASE-NOTES.md). Pool latency, earnings and block probability remain unmeasured for R63.
+- NEB accepts a HeroMiners backup server. Earlier builds stopped NEB with "backup does not belong to the selected pool and mode".
+- NOID no longer stops on the HeroMiners session prefix check.
+- Log lines that showed broken characters (for example `Â·`) are corrected.
+- The log now reports whether the NEB TESS accelerator was published or is unavailable, with the memory it needs.
+
+### Measured on one RTX 4070 Ti (22 December 2026)
+
+| Route | Local result |
+| --- | --- |
+| Pearl V3 | 150.0–151.6 TH/s at 147–150 W (about 1.01 TH/J), from the panel; 8 accepted shares in about 4 minutes, 0 rejected (a short sample) |
+| Pearl + NEB Dual (one process, quota 3.0) | 38 TH/s + about 89 MH/s at 205 W, continuous use from the panel. NEB starts near 101 MH/s and settles lower after the first block change |
+| Quantus | 530 MH/s at 168 W, from the panel (a short sample) |
+| NOID | 93.4 MH/s at 196 W, from the panel |
+| Pearl V4 R75 | 3.523 M attempts/s in the bench; testnet only, no accepted V4 share on a real pool yet |
+
+Every panel run had 0 rejected shares. Test conditions, sources and limits are in [the release notes](RELEASE-NOTES.md). The figures were measured with the same engines as this edition, without the developer fee.
 
 ## NVIDIA GPU compatibility
 
-Windows x64 and a compatible NVIDIA driver are required. The Windows runtime is bundled. Support varies by algorithm, card and driver. The R63 measurement applies to the RTX 4070 Ti only.
+Windows x64 and a compatible NVIDIA driver are required. The Windows runtime is bundled. Support varies by algorithm, card and driver. The measurements apply to the RTX 4070 Ti only.
 
 | Route | Status in this build |
 | --- | --- |
-| Pearl V3 | B24 on eligible Ada GPUs. Single-GPU preparation on eligible SOLO jobs. |
-| Quantus | Existing search kernel retained. |
-| Parano1d | Check your provider. HeroMiners SOLO failed the local nonce compatibility check in the last trial. |
+| Pearl V3 | B24 on eligible Ada GPUs. |
+| Pearl V4 FP8 | Experimental, testnet and bench selector only. No gateway or prover is included. |
 | NEB and Pearl + NEB Dual | Experimental. Verify accepted work for each coin separately. |
-| Pearl V4 FP8 | Excluded from this distribution. See the security note below. |
+| Quantus | Shares the common worker with NOID. |
+| NOID | Shares the common worker with Quantus. Tested on HeroMiners only. |
+
+## Developer fee
+
+The public edition budgets 1% of active mining time for developer work, for each coin: 30 seconds of developer mining for every 2,970 seconds of your own work (30 seconds in every 3,000 seconds in total). The panel shows the fee in its interface and in the log. Pool fees are separate. Individual sessions and share counts can differ from this long-run ratio.
+
+The fee code was verified on CPU with a simulated host and fake pools. It has not yet been checked against a real pool on a GPU.
 
 ## Security note
 
-This distribution omits the experimental Pearl V4 gateway and its launch path. Microsoft Defender flagged the gateway in a pre-release build. Its classification remains under review. Use a fresh folder, keep antivirus protection enabled and do not restore quarantined files.
+This distribution omits the experimental Pearl V4 gateway and its launch path, as 2.3.1 did. Microsoft Defender flagged the gateway in a pre-release build. Its classification remains under review. Use a fresh folder, keep antivirus protection enabled and do not restore quarantined files.
 
 ## Install or upgrade
 
 1. Stop mining, check GPU restoration and close the previous version. Back up your settings.
-2. Compare the output of `Get-FileHash .\Quartz-Miner-v2.3.1-win-x64.zip -Algorithm SHA256` with the release checksum. Extract the entire archive into a fresh folder.
+2. Compare the output of `Get-FileHash .\Quartz-Miner-v2.3.2-win-x64.zip -Algorithm SHA256` with the release checksum. Extract the entire archive into a fresh folder.
 3. To migrate your settings, copy only the previous `user-settings` folder next to `Quartz-Miner.Panel.exe` before launch. Skip this step for a clean setup.
-4. Open `Quartz-Miner.Panel.exe` or the optional phase logging launcher. Review the wallet, pool, mode, GPU selection and clocks. Hardware controls may require administrator privileges. Avoid simultaneous clock controls from other applications.
+4. Open `Quartz-Miner.Panel.exe`. The package ships with empty settings: enter your wallet for each coin and pick the pool and server from the drop-down lists. Review the wallet, pool, mode, GPU selection and clocks. Hardware controls may require administrator privileges. Avoid simultaneous clock controls from other applications.
 
-The public edition budgets 1% of active mining time for developer work. Pool fees are separate. Individual sessions and share counts can differ from this long-run ratio.
-
-![Quartz 2.3.1 GPU selection and overclock controls with demonstration data](quartz-2.3.1-gpu-oc.png)
-
-Both screenshots use demonstration data. [Project website](https://xxfalaxx.github.io/Quartz-Miner/) · [Report an issue](https://github.com/xxfalaxx/Quartz-Miner/issues)
+[Project website](https://xxfalaxx.github.io/Quartz-Miner/) · [Report an issue](https://github.com/xxfalaxx/Quartz-Miner/issues)
