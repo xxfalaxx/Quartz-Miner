@@ -11,7 +11,7 @@ Quartz groups cards by model or by individual GPU. The panel shows local rates, 
 ### Improvements
 
 - **New "Cristal" panel.** Side menu with a live card (session time, rate, shares and GPU telemetry), top bar with status and Start/Stop, and shortcuts (Ctrl+L GPU and overclock, Ctrl+M market, Ctrl+P OC profiles, Ctrl+R log).
-- **Pearl + NEB Dual in one process.** Both coins share one CUDA context by default. Pearl waits about 170 ms for its turn (it was above 500 ms in earlier builds) and the two coins together keep about 100% of their solo throughput.
+- **Pearl + NEB Dual in one process.** Both coins share one CUDA context by default. Pearl waits about 170 ms for its turn in lab windows (it was above 500 ms in earlier builds). In continuous use from the panel the pair keeps about 93% of the solo rates, because NEB drops from about 101 to about 89 MH/s after the first block change.
 - **Adjustable Dual split.** *Pools and destinations → Pearl in the dual → NEB quota in the dual* sets how GPU time is divided: 3.0 by default, 2.5 or 2.0. Lower values give Pearl more time and NEB less. It applies from the next Dual start.
 - **Quantus** runs a new worker with a larger batch: 530 MH/s at 168 W on the test card, up from about 475 MH/s.
 - **NOID** uses the same worker with a wave-aligned batch: 93.4 MH/s on the test card, up from about 88.8 MH/s. HeroMiners now accepts its shares.
@@ -59,7 +59,7 @@ Windows x64 and a compatible NVIDIA driver are required. The Windows runtime is 
 
 The public edition budgets 1% of active mining time for developer work, for each coin: 30 seconds of developer mining for every 2,970 seconds of your own work (30 seconds in every 3,000 seconds in total). The panel shows the fee in its interface and in the log. Pool fees are separate. Individual sessions and share counts can differ from this long-run ratio.
 
-The fee code was verified on CPU with a simulated host and fake pools. It has not yet been checked against a real pool on a GPU.
+The fee code was verified on CPU with a simulated host and fake pools. It has not yet been checked against a real pool on a GPU, and the Pearl fee inside the one-process Dual is unconfirmed.
 
 ## Security note
 

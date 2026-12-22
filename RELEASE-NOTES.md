@@ -7,7 +7,7 @@ The public build declares a 1% developer fee. Download the ZIP and SHA256SUMS.tx
 ### Improvements
 
 - **New "Cristal" panel.** Side menu with live card, top bar with status and Start/Stop, shortcuts (Ctrl+L GPU/overclock, Ctrl+M market, Ctrl+P OC profiles, Ctrl+R log).
-- **Pearl + NEB Dual runs in one process by default** and shares one CUDA context. Pearl turns are 8 matrices long. Force two processes with `QUARTZ_DUAL_ONE_PROCESS=0`.
+- **Pearl + NEB Dual runs in one process by default** and shares one CUDA context. Pearl waits about 170 ms for its turn in lab windows. In continuous use from the panel the pair keeps about 93% of the solo rates (NEB drops from about 101 to about 89 MH/s after the first block change). Pearl turns are 8 matrices long. Force two processes with `QUARTZ_DUAL_ONE_PROCESS=0`.
 - **Dual split.** The NEB share of GPU time is adjustable under *Pools and destinations → Pearl in the dual → NEB quota in the dual* (3.0 by default, 2.5 or 2.0). It applies from the next Dual start. Lower values give Pearl more time and NEB less.
 - **Quantus and NOID share one worker** with a larger, wave-aligned batch. Both coins run as separate processes started by the panel.
 - **NEB** uses a new cost-filter kernel that skips expensive candidates.
@@ -55,7 +55,7 @@ In the Dual, NEB starts near 101 MH/s and settles near 89 MH/s after the first b
 | Quantus, earlier worker | 475.8 MH/s at 170 W | Different session. The new worker is about +11% in rate |
 | NOID, earlier worker | about 88.8 MH/s at 184 W | Different session |
 
-Pool latency of an accepted share: 43–51 ms for NEB, NOID and Quantus; about 90–260 ms for Pearl because a Pearl share carries a proof that the pool verifies. The search does not wait for it.
+Pool round trip of an accepted share, as reported in the panel log of these runs: 44–51 ms for NEB, NOID and Quantus; 88–257 ms for Pearl because a Pearl share carries a proof that the pool verifies. The search does not wait for it.
 
 ## Requirements
 
