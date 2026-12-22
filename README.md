@@ -6,6 +6,8 @@ Windows x64 · NVIDIA CUDA · Public edition · **1% developer fee (declared)**
 
 Quartz groups cards by model or by individual GPU. The panel shows local rates, pool readings and accepted shares separately. Select the destination, confirm the wallet and check which cards are selected before starting.
 
+![Quartz 2.3.2 dashboard with demonstration data](quartz-2.3.2-dashboard.png)
+
 ## What changed in 2.3.2
 
 ### Improvements
@@ -61,6 +63,8 @@ The public edition budgets 1% of active mining time for developer work, for each
 
 The fee code was verified on CPU with a simulated host and fake pools. It has not yet been checked against a real pool on a GPU, and the Pearl fee inside the one-process Dual is unconfirmed.
 
+![Quartz 2.3.2 GPU and overclock controls with demonstration data](quartz-2.3.2-gpu-oc.png)
+
 ## Security note
 
 This distribution omits the experimental Pearl V4 gateway and its launch path, as 2.3.1 did. Microsoft Defender flagged the gateway in a pre-release build. Its classification remains under review. Use a fresh folder, keep antivirus protection enabled and do not restore quarantined files.
@@ -72,4 +76,6 @@ This distribution omits the experimental Pearl V4 gateway and its launch path, a
 3. To migrate your settings, copy only the previous `user-settings` folder next to `Quartz-Miner.Panel.exe` before launch. Skip this step for a clean setup.
 4. Open `Quartz-Miner.Panel.exe`. The package ships with empty settings: enter your wallet for each coin and pick the pool and server from the drop-down lists. Review the wallet, pool, mode, GPU selection and clocks. Hardware controls may require administrator privileges. Avoid simultaneous clock controls from other applications.
 
-[Project website](https://xxfalaxx.github.io/Quartz-Miner/) · [Report an issue](https://github.com/xxfalaxx/Quartz-Miner/issues)
+![Quartz 2.3.2 pools and destinations with demonstration data](quartz-2.3.2-pools.png)
+
+Both screenshots use demonstration data. [Project website](https://xxfalaxx.github.io/Quartz-Miner/) · [Report an issue](https://github.com/xxfalaxx/Quartz-Miner/issues)
