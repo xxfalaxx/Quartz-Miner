@@ -1,17 +1,17 @@
-# Quartz Miner 2.1 for Windows x64
+# Quartz Miner 2.3.2 for Windows x64
 
 Quartz Miner provides a Windows panel for Pearl V3 (PRL), Parano1d (NOID), Quantus (QTC) and Neural Engine Byte (NEB). The ZIP includes the desktop runtime. It requires an eligible NVIDIA GPU and driver.
 
 ## Install or upgrade
 
 1. Stop the miner and close the previous version.
-2. Extract the entire 2.1 ZIP into a new writable folder and keep the old installation as a backup.
+2. Extract the entire 2.3.2 ZIP into a new writable folder and keep the old installation as a backup.
 3. For an upgrade, copy the **entire `user-settings` folder** from the old installation next to the new `Quartz-Miner.Panel.exe` before first launch. A clean installation starts with empty identities, destinations and overclock profiles.
 4. Open **Quartz-Miner.Panel.exe**, approve the Windows administrator prompt and check the settings you carried over.
 
 
 
-**NEB compatibility:** this package does not support combined Kepler+TESS jobs from NEB block 30,420. From that height, switch off both NEB-only and Pearl + NEB dual modes and use Pearl-only or another supported coin until a compatible build is available.
+**NEB and dual:** NEB and the Pearl + NEB dual are experimental. NEB alternates Kepler and TESS work; verify accepted shares for each coin separately with your provider.
 
 ## Mine one coin or assign GPUs to separate coins
 
